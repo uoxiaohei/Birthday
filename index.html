@@ -136,6 +136,18 @@ button{cursor:pointer}
 .cake-btn:active{transform:scale(.98)}
 .cake-btn:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
 .cake-btn svg{width:100%;height:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.38))}
+.flame{animation:flameAlive 1.15s ease-in-out infinite alternate}
+@keyframes flameAlive{
+  0%{transform:skewX(-5deg) scaleX(1.02) scaleY(.96);opacity:.92}
+  40%{transform:skewX(2deg) scaleX(.97) scaleY(1.04);opacity:1}
+  75%{transform:skewX(-2deg) scaleX(1.01) scaleY(.99);opacity:.96}
+  100%{transform:skewX(5deg) scaleX(.96) scaleY(1.03);opacity:1}
+}
+.cake-btn.blown .flame{opacity:0;transform:scale(.2);animation:none;transition:.4s}
+.cake-btn.blown .glow{opacity:0;transition:.4s}
+.smoke{opacity:0;transition:opacity .4s}
+.cake-btn.blown .smoke{opacity:1;animation:smokeUp 1.4s ease-out forwards}
+@keyframes smokeUp{0%{transform:translateY(0);opacity:0}25%{opacity:.55}100%{transform:translateY(-22px);opacity:0}}
 .cake-word{
   margin:14px auto 0;font-size:clamp(26px,7vw,40px);font-weight:700;letter-spacing:.16em;color:var(--gold);
   opacity:0;transform:translateY(8px);transition:.55s ease;
@@ -221,13 +233,13 @@ button{cursor:pointer}
   <section id="interact" class="sec-pad">
     <div class="wrap">
       <p class="eyebrow">02 · MAKE A WISH</p>
-      <h2 class="sec-title">许个愿，点亮这一刻</h2>
+      <h2 class="sec-title">许个愿，吹蜡烛</h2>
       <p class="sec-sub">点一下蛋糕，把今天的快乐点亮。</p>
       <div class="divider"><span class="mark"></span></div>
 
       <div class="card cake-stage">
-        <p class="cake-hint" id="cakeHint">点一下生日蛋糕，点亮今天的祝福</p>
-        <button class="cake-btn" id="cakeBtn" type="button" aria-label="点击生日蛋糕点亮祝福">
+        <p class="cake-hint" id="cakeHint">点一下生日蛋糕，吹灭蜡烛</p>
+        <button class="cake-btn" id="cakeBtn" type="button" aria-label="点击生日蛋糕吹灭蜡烛">
           <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三层奶油生日蛋糕">
             <defs>
               <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
@@ -245,8 +257,21 @@ button{cursor:pointer}
               <linearGradient id="ganache" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#f7cf96"/><stop offset=".55" stop-color="#e6ab68"/><stop offset="1" stop-color="#cf8d4d"/>
               </linearGradient>
+              <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fffce6"/><stop offset=".45" stop-color="#ffd36e"/><stop offset="1" stop-color="#e89048"/>
+              </linearGradient>
+              <radialGradient id="halo">
+                <stop offset="0" stop-color="#ffd98c" stop-opacity=".45"/><stop offset="1" stop-color="#ffd98c" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="candleStripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+                <rect width="8" height="8" fill="#fff1d3"/>
+                <rect width="3.2" height="8" fill="#e7b46e"/>
+              </pattern>
               <clipPath id="clipTop"><path d="M140 128 Q210 138 280 128 L280 174 Q210 184 140 174 Z"/></clipPath>
             </defs>
+
+            <!-- 烛光氛围 -->
+            <ellipse class="glow" cx="210" cy="95" rx="118" ry="58" fill="url(#halo)"/>
 
             <!-- 陶瓷盘与投影 -->
             <ellipse cx="210" cy="322" rx="168" ry="20" fill="#120b06" opacity=".42"/>
@@ -305,16 +330,67 @@ button{cursor:pointer}
               <circle cx="220" cy="140" r="8"/><circle cx="239" cy="138" r="8"/>
               <circle cx="257" cy="135" r="8"/><circle cx="274" cy="131" r="8"/>
             </g>
-            <!-- 顶层中央奶油裱花与金色糖珠 -->
-            <g fill="url(#cream)" stroke="#e6cba6" stroke-width=".7">
-              <path d="M210 116 c-16 0 -24 10 -18 18 c-10 4 -9 16 4 17 c6 5 22 5 28 0 c13 -1 14 -13 4 -17 c6 -8 -2 -18 -18 -18 Z"/>
-              <path d="M210 120 c-9 0 -13 7 -8 12 c-5 4 -2 11 8 11 c10 0 13 -7 8 -11 c5 -5 1 -12 -8 -12 Z" fill="#fff9ec"/>
-            </g>
-            <circle cx="210" cy="130" r="4" fill="#f3cf8e"/>
             <g fill="#f3cf8e">
               <circle cx="152" cy="127" r="2"/><circle cx="190" cy="133" r="2"/><circle cx="230" cy="133" r="2"/><circle cx="268" cy="127" r="2"/>
             </g>
 
+            <!-- 13 根蜡烛：烛芯锚定、原地摇曳 -->
+            <g>
+              <rect x="148.0" y="85.3" width="6.4" height="44.6" rx="2.2" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".6"/>
+              <line x1="151.2" y1="85.3" x2="151.2" y2="82.3" stroke="#5c422b" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="158.3" y="86.9" width="6.4" height="44.0" rx="2.2" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".6"/>
+              <line x1="161.5" y1="86.9" x2="161.5" y2="83.9" stroke="#5c422b" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="168.7" y="83.8" width="6.4" height="47.8" rx="2.2" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".6"/>
+              <line x1="171.9" y1="83.8" x2="171.9" y2="80.8" stroke="#5c422b" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="179.1" y="80.6" width="6.4" height="51.7" rx="2.2" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".6"/>
+              <line x1="182.2" y1="80.6" x2="182.2" y2="77.6" stroke="#5c422b" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="189.4" y="81.7" width="6.4" height="51.0" rx="2.2" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".6"/>
+              <line x1="192.6" y1="81.7" x2="192.6" y2="78.7" stroke="#5c422b" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="199.8" y="82.7" width="6.4" height="50.2" rx="2.2" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".6"/>
+              <line x1="202.9" y1="82.7" x2="202.9" y2="79.7" stroke="#5c422b" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="210.1" y="79.0" width="6.4" height="54.0" rx="2.2" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".6"/>
+              <line x1="213.3" y1="79.0" x2="213.3" y2="76.0" stroke="#5c422b" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="220.4" y="81.2" width="6.4" height="51.7" rx="2.2" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".6"/>
+              <line x1="223.6" y1="81.2" x2="223.6" y2="78.2" stroke="#5c422b" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="230.8" y="81.7" width="6.4" height="50.9" rx="2.2" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".6"/>
+              <line x1="234.0" y1="81.7" x2="234.0" y2="78.7" stroke="#5c422b" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="241.1" y="80.6" width="6.4" height="51.6" rx="2.2" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".6"/>
+              <line x1="244.3" y1="80.6" x2="244.3" y2="77.6" stroke="#5c422b" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="251.5" y="83.8" width="6.4" height="47.8" rx="2.2" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".6"/>
+              <line x1="254.7" y1="83.8" x2="254.7" y2="80.8" stroke="#5c422b" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="261.9" y="85.4" width="6.4" height="45.4" rx="2.2" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".6"/>
+              <line x1="265.1" y1="85.4" x2="265.1" y2="82.4" stroke="#5c422b" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="272.2" y="85.3" width="6.4" height="44.5" rx="2.2" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".6"/>
+              <line x1="275.4" y1="85.3" x2="275.4" y2="82.3" stroke="#5c422b" stroke-width="1.3" stroke-linecap="round"/>
+              <g class="flame" style="transform-origin:151.2px 82.3px;animation-delay:-0.0s;animation-duration:1.02s"><path d="M151.2 69.3 Q156.4 79.8 151.2 82.3 Q146.0 79.8 151.2 82.3 Z" fill="url(#flameG)"/><ellipse cx="151.2" cy="75.8" rx="1.5" ry="3.4" fill="#fffdf0"/></g>
+              <g class="flame" style="transform-origin:161.5px 83.9px;animation-delay:-0.13s;animation-duration:1.11s"><path d="M161.5 70.9 Q166.7 81.4 161.5 83.9 Q156.3 81.4 161.5 83.9 Z" fill="url(#flameG)"/><ellipse cx="161.5" cy="77.4" rx="1.5" ry="3.4" fill="#fffdf0"/></g>
+              <g class="flame" style="transform-origin:171.9px 80.8px;animation-delay:-0.26s;animation-duration:1.2s"><path d="M171.9 67.8 Q177.1 78.3 171.9 80.8 Q166.7 78.3 171.9 80.8 Z" fill="url(#flameG)"/><ellipse cx="171.9" cy="74.3" rx="1.5" ry="3.4" fill="#fffdf0"/></g>
+              <g class="flame" style="transform-origin:182.2px 77.6px;animation-delay:-0.39s;animation-duration:1.29s"><path d="M182.2 64.6 Q187.4 75.1 182.2 77.6 Q177.1 75.1 182.2 77.6 Z" fill="url(#flameG)"/><ellipse cx="182.2" cy="71.1" rx="1.5" ry="3.4" fill="#fffdf0"/></g>
+              <g class="flame" style="transform-origin:192.6px 78.7px;animation-delay:-0.52s;animation-duration:1.02s"><path d="M192.6 65.7 Q197.8 76.2 192.6 78.7 Q187.4 76.2 192.6 78.7 Z" fill="url(#flameG)"/><ellipse cx="192.6" cy="72.2" rx="1.5" ry="3.4" fill="#fffdf0"/></g>
+              <g class="flame" style="transform-origin:202.9px 79.7px;animation-delay:-0.65s;animation-duration:1.11s"><path d="M202.9 66.7 Q208.1 77.2 202.9 79.7 Q197.8 77.2 202.9 79.7 Z" fill="url(#flameG)"/><ellipse cx="202.9" cy="73.2" rx="1.5" ry="3.4" fill="#fffdf0"/></g>
+              <g class="flame" style="transform-origin:213.3px 76.0px;animation-delay:-0.78s;animation-duration:1.2s"><path d="M213.3 63.0 Q218.5 73.5 213.3 76.0 Q208.1 73.5 213.3 76.0 Z" fill="url(#flameG)"/><ellipse cx="213.3" cy="69.5" rx="1.5" ry="3.4" fill="#fffdf0"/></g>
+              <g class="flame" style="transform-origin:223.6px 78.2px;animation-delay:-0.91s;animation-duration:1.29s"><path d="M223.6 65.2 Q228.8 75.7 223.6 78.2 Q218.4 75.7 223.6 78.2 Z" fill="url(#flameG)"/><ellipse cx="223.6" cy="71.7" rx="1.5" ry="3.4" fill="#fffdf0"/></g>
+              <g class="flame" style="transform-origin:234.0px 78.7px;animation-delay:-1.04s;animation-duration:1.02s"><path d="M234.0 65.7 Q239.2 76.2 234.0 78.7 Q228.8 76.2 234.0 78.7 Z" fill="url(#flameG)"/><ellipse cx="234.0" cy="72.2" rx="1.5" ry="3.4" fill="#fffdf0"/></g>
+              <g class="flame" style="transform-origin:244.3px 77.6px;animation-delay:-1.17s;animation-duration:1.11s"><path d="M244.3 64.6 Q249.5 75.1 244.3 77.6 Q239.1 75.1 244.3 77.6 Z" fill="url(#flameG)"/><ellipse cx="244.3" cy="71.1" rx="1.5" ry="3.4" fill="#fffdf0"/></g>
+              <g class="flame" style="transform-origin:254.7px 80.8px;animation-delay:-1.3s;animation-duration:1.2s"><path d="M254.7 67.8 Q259.9 78.3 254.7 80.8 Q249.5 78.3 254.7 80.8 Z" fill="url(#flameG)"/><ellipse cx="254.7" cy="74.3" rx="1.5" ry="3.4" fill="#fffdf0"/></g>
+              <g class="flame" style="transform-origin:265.1px 82.4px;animation-delay:-1.43s;animation-duration:1.29s"><path d="M265.1 69.4 Q270.2 79.9 265.1 82.4 Q259.9 79.9 265.1 82.4 Z" fill="url(#flameG)"/><ellipse cx="265.1" cy="75.9" rx="1.5" ry="3.4" fill="#fffdf0"/></g>
+              <g class="flame" style="transform-origin:275.4px 82.3px;animation-delay:-1.56s;animation-duration:1.02s"><path d="M275.4 69.3 Q280.6 79.8 275.4 82.3 Q270.2 79.8 275.4 82.3 Z" fill="url(#flameG)"/><ellipse cx="275.4" cy="75.8" rx="1.5" ry="3.4" fill="#fffdf0"/></g>
+              <g class="smoke" fill="none" stroke="#fff4dc" stroke-width="1.5" stroke-linecap="round" opacity=".6">
+              <path d="M151.2 82.3 Q147.7 75.3 151.7 68.3"/>
+              <path d="M161.5 83.9 Q158.0 76.9 162.0 69.9"/>
+              <path d="M171.9 80.8 Q168.4 73.8 172.4 66.8"/>
+              <path d="M182.2 77.6 Q178.8 70.6 182.8 63.6"/>
+              <path d="M192.6 78.7 Q189.1 71.7 193.1 64.7"/>
+              <path d="M202.9 79.7 Q199.4 72.7 203.4 65.7"/>
+              <path d="M213.3 76.0 Q209.8 69.0 213.8 62.0"/>
+              <path d="M223.6 78.2 Q220.1 71.2 224.1 64.2"/>
+              <path d="M234.0 78.7 Q230.5 71.7 234.5 64.7"/>
+              <path d="M244.3 77.6 Q240.8 70.6 244.8 63.6"/>
+              <path d="M254.7 80.8 Q251.2 73.8 255.2 66.8"/>
+              <path d="M265.1 82.4 Q261.6 75.4 265.6 68.4"/>
+              <path d="M275.4 82.3 Q271.9 75.3 275.9 68.3"/>
+              </g>
+            </g>
           </svg>
         </button>
         <p class="cake-word" id="cakeWord">生日快乐</p>
@@ -340,7 +416,7 @@ button{cursor:pointer}
 
 <script>
 /* =========================================================
-   可修改配置区：名字、祝福语、结尾文案都在这里
+   可修改配置区：名字、祝福语、留言、结尾文案都在这里
    ========================================================= */
 const DATA = {
   name: '宛予宸',
@@ -511,7 +587,7 @@ const DATA = {
   cakeBtn.addEventListener('click', () => {
     cakeBtn.classList.add('blown');
     cakeWord.classList.add('show');
-    $('cakeHint').textContent = '生日快乐，愿今天的欢喜一直留着';
+    $('cakeHint').textContent = '愿望已经放好了，生日快乐';
     celebrate(4.8);
   });
 
