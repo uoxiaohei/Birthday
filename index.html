@@ -3,27 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#101f3a">
-<title>宛予宸，生日快乐 · 夏斐主题生日祝福</title>
+<meta name="theme-color" content="#241a12">
+<title>宛予宸，生日快乐</title>
 <meta name="description" content="致我最好的朋友宛予宸：从幼儿园小班到初一，我们已经认识 9 年了。生日快乐。">
 <style>
 /* =========================================================
-   生日祝福页 · 夏斐主题（金发 / 橙瞳 / 蓝外套）
-   想改配色，只改下面这几个变量；想改文案和图片，改页面底部 DATA 对象
+   生日祝福页 · 暖黄主题
+   想改配色只改 :root；想改名字、祝福语、留言改底部 DATA 对象
    ========================================================= */
 :root{
-  --navy:#0e1d36;
-  --navy-2:#162b4d;
-  --gold:#f6d38b;
-  --gold-2:#ffe8b8;
-  --orange:#f2a05c;
+  --bg:#241a12;
+  --bg-2:#1d150f;
+  --gold:#f3cf8e;
+  --gold-2:#ffe9c2;
+  --amber:#e5a75c;
   --cream:#fff7e8;
-  --white:#ffffff;
-  --ink:#1a2740;
-  --line:rgba(246,211,139,.28);
-  --glass:rgba(255,250,238,.09);
-  --glass-2:rgba(14,29,54,.52);
-  --shadow:0 24px 60px -28px rgba(0,0,0,.72);
+  --white:#fffdf8;
+  --ink:#2c1f14;
+  --line:rgba(243,207,142,.22);
+  --card:rgba(255,248,232,.05);
+  --shadow:0 20px 50px -30px rgba(0,0,0,.7);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -31,275 +30,160 @@ body{
   margin:0;min-height:100vh;color:var(--cream);
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   background:
-    radial-gradient(110% 60% at 50% -8%,rgba(242,160,92,.22),transparent 62%),
-    radial-gradient(80% 52% at 92% 32%,rgba(246,211,139,.12),transparent 60%),
-    linear-gradient(180deg,#0b172c 0%,#101f3a 42%,#0d1a31 100%);
-  background-attachment:fixed;overflow-x:hidden;line-height:1.75;
-}
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.42;
-  background-image:linear-gradient(115deg,transparent 48%,rgba(246,211,139,.06) 49%,transparent 50%);
-  background-size:180px 180px;
+    radial-gradient(95% 55% at 50% -6%,rgba(243,207,142,.14),transparent 62%),
+    radial-gradient(65% 45% at 85% 70%,rgba(229,167,92,.08),transparent 64%),
+    linear-gradient(180deg,var(--bg) 0%,#2a1e15 48%,var(--bg-2) 100%);
+  background-attachment:fixed;overflow-x:hidden;line-height:1.8;
 }
 main{position:relative;z-index:1}
 section{position:relative}
 button,input,textarea{font-family:inherit}
 button{cursor:pointer}
-img{display:block;max-width:100%}
 
-/* ---------- 顶部细导航 ---------- */
+/* ---------- 顶部导航 ---------- */
 .top-nav{
   position:fixed;left:0;right:0;top:0;z-index:30;display:flex;justify-content:center;gap:4px;
-  padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
-  background:linear-gradient(180deg,rgba(11,23,44,.78),rgba(11,23,44,0));
+  padding:calc(10px + env(safe-area-inset-top)) 12px 10px;
+  background:linear-gradient(180deg,rgba(36,26,18,.85),rgba(36,26,18,0));
 }
 .top-nav a{
   font-size:12px;letter-spacing:.14em;color:rgba(255,247,232,.72);text-decoration:none;
-  padding:7px 12px;border-radius:999px;border:1px solid transparent;transition:.2s;
+  padding:8px 14px;border-radius:999px;transition:.2s;
 }
-.top-nav a:hover,.top-nav a:focus-visible{color:var(--gold-2);border-color:var(--line);background:rgba(255,255,255,.06)}
+.top-nav a:hover,.top-nav a:focus-visible{color:var(--gold-2);background:rgba(255,248,232,.08)}
 
-/* ---------- 通用容器与标题 ---------- */
-.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
-.sec-pad{padding:96px 0 84px}
-.eyebrow{margin:0 0 12px;font-size:11px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase}
-.sec-title{
-  margin:0 0 10px;font-size:clamp(26px,6vw,38px);font-weight:600;letter-spacing:.08em;line-height:1.35;
-  background:linear-gradient(110deg,#fff 10%,var(--gold-2) 55%,var(--orange) 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.sec-sub{margin:0 0 34px;font-size:14px;color:rgba(255,247,232,.68);letter-spacing:.04em}
-.divider{display:flex;align-items:center;gap:12px;margin:0 0 34px;color:var(--gold)}
+/* ---------- 容器与标题 ---------- */
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 20px}
+.sec-pad{padding:88px 0 72px}
+.eyebrow{margin:0 0 10px;font-size:11px;letter-spacing:.3em;color:var(--gold)}
+.sec-title{margin:0 0 10px;font-size:clamp(25px,6vw,34px);font-weight:600;letter-spacing:.08em;color:var(--gold-2)}
+.sec-sub{margin:0 0 30px;font-size:14px;color:rgba(255,247,232,.66);letter-spacing:.04em}
+.divider{display:flex;align-items:center;gap:12px;margin:0 0 30px;color:var(--gold)}
 .divider::before,.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line),transparent)}
-.divider span{font-size:13px;letter-spacing:.2em}
+.divider span{font-size:12px;letter-spacing:.16em}
 
-/* ---------- 玻璃卡 ---------- */
-.glass{
-  background:linear-gradient(155deg,rgba(255,250,238,.12),rgba(255,250,238,.04));
-  border:1px solid rgba(255,240,210,.22);border-top-color:rgba(255,248,230,.4);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),var(--shadow);
-  border-radius:24px;backdrop-filter:blur(14px) saturate(140%);
-  -webkit-backdrop-filter:blur(14px) saturate(140%);
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
 }
 
 /* ---------- 按钮 ---------- */
 .btn{
-  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  min-height:54px;padding:0 30px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:.14em;
-  color:var(--navy);border:1px solid rgba(255,248,225,.9);
-  background:linear-gradient(135deg,#fff3d3 0%,var(--gold) 48%,var(--orange) 100%);
-  box-shadow:0 14px 36px -14px rgba(242,160,92,.75),inset 0 1px 0 rgba(255,255,255,.9);
-  transition:transform .22s cubic-bezier(.22,1.2,.36,1),box-shadow .22s;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:54px;padding:0 30px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:.1em;
+  color:var(--ink);border:1px solid rgba(255,242,214,.8);
+  background:linear-gradient(135deg,#fff2d5 0%,var(--gold) 55%,var(--amber) 100%);
+  box-shadow:0 12px 30px -14px rgba(229,167,92,.7);
+  transition:transform .2s ease,box-shadow .2s ease;
 }
-.btn:hover{transform:translateY(-2px);box-shadow:0 20px 44px -14px rgba(242,160,92,.9)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -14px rgba(229,167,92,.85)}
 .btn:active{transform:scale(.97)}
-.btn.ghost{
-  color:var(--gold-2);background:rgba(255,250,238,.08);border-color:var(--line);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
-}
-
-/* ---------- 图片兜底：奶油金 → 深蓝渐变 + 文字 ---------- */
-.img-wrap{position:relative;overflow:hidden;background:linear-gradient(145deg,#fff2d2 0%,#f4c98b 38%,#2c4d7a 78%,#0e1d36 100%)}
-.img-wrap .fallback{
-  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-  color:var(--navy);text-align:center;padding:16px;pointer-events:none;
-}
-.img-wrap .fallback .star{font-size:30px;color:#fff3d3;text-shadow:0 2px 14px rgba(14,29,54,.4)}
-.img-wrap .fallback b{font-size:16px;letter-spacing:.16em;color:var(--navy)}
-.img-wrap .fallback small{font-size:11px;letter-spacing:.2em;color:rgba(14,29,54,.72)}
-.img-wrap img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center top}
-.img-wrap img.broken{display:none}
 
 /* ---------- 1. 开场页 ---------- */
-#intro{min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:88px 0 64px}
-.hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg .img-wrap{position:absolute;inset:0}
-.hero-bg .img-wrap img{object-position:center 18%;opacity:.86}
-.hero-bg::after{
-  content:"";position:absolute;inset:0;
-  background:
-    linear-gradient(180deg,rgba(9,18,36,.58) 0%,rgba(9,18,36,.32) 28%,rgba(10,20,40,.76) 68%,#0b172c 100%),
-    linear-gradient(90deg,rgba(10,20,40,.55) 0%,rgba(10,20,40,.08) 55%,rgba(10,20,40,.45) 100%);
+#intro{min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:88px 0 64px;text-align:center}
+#dust{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-glow{
+  position:absolute;left:50%;top:32%;width:min(92vw,640px);height:min(92vw,640px);
+  transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(circle,rgba(243,207,142,.13) 0%,rgba(243,207,142,.04) 42%,transparent 70%);
 }
-#dust{position:absolute;inset:0;z-index:1;pointer-events:none}
-.hero-ray{
-  position:absolute;z-index:1;pointer-events:none;top:-30%;left:50%;width:120vmax;height:120vmax;
-  transform:translateX(-50%) rotate(18deg);
-  background:conic-gradient(from 0deg,transparent 0deg,rgba(246,211,139,.08) 8deg,transparent 18deg,transparent 42deg,rgba(255,232,184,.06) 50deg,transparent 62deg);
-  animation:raySpin 40s linear infinite;
-}
-@keyframes raySpin{to{transform:translateX(-50%) rotate(378deg)}}
-.hero-inner{position:relative;z-index:2;width:100%;max-width:760px;margin:0 auto;padding:0 22px;text-align:center}
+.hero-inner{position:relative;z-index:1;width:100%;max-width:720px;margin:0 auto;padding:0 22px}
 .hero-badge{
-  display:inline-block;padding:7px 16px;border-radius:999px;font-size:11px;letter-spacing:.26em;
-  color:var(--gold-2);border:1px solid var(--line);background:rgba(14,29,54,.48);margin-bottom:26px;
+  display:inline-block;padding:7px 16px;border-radius:999px;font-size:11px;letter-spacing:.22em;
+  color:var(--gold);border:1px solid var(--line);margin-bottom:26px;
 }
-.hero-title{
-  margin:0 0 20px;font-size:clamp(38px,10vw,68px);font-weight:700;letter-spacing:.08em;line-height:1.24;
-  color:#fff9ec;text-shadow:0 6px 42px rgba(0,0,0,.55),0 0 34px rgba(246,211,139,.28);
-}
-.hero-title .hl{
-  background:linear-gradient(115deg,#fff6df 0%,var(--gold) 46%,var(--orange) 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.hero-sub{margin:0 auto 36px;max-width:520px;font-size:clamp(14px,3.8vw,17px);letter-spacing:.06em;color:#fff3dd;text-shadow:0 2px 16px rgba(0,0,0,.6)}
-.hero-note{margin:18px 0 0;font-size:12px;letter-spacing:.16em;color:rgba(255,247,232,.6)}
-.hero-spark{display:inline-block;margin-right:8px;color:var(--gold)}
+.hero-title{margin:0 0 18px;font-size:clamp(36px,9.5vw,62px);font-weight:700;letter-spacing:.06em;line-height:1.3;color:var(--white)}
+.hero-title .hl{color:var(--gold-2)}
+.hero-sub{margin:0 auto 34px;max-width:500px;font-size:clamp(14px,3.8vw,17px);letter-spacing:.06em;color:rgba(255,247,232,.82)}
+.hero-note{margin:18px 0 0;font-size:12px;letter-spacing:.14em;color:rgba(255,247,232,.5)}
+.hero-spark{color:var(--gold);margin-right:6px}
 
 /* ---------- 2. 祝福正文 ---------- */
-.letter-card{padding:clamp(24px,6vw,46px) clamp(20px,6vw,50px)}
-.letter-head{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.letter-card{padding:clamp(24px,6vw,44px) clamp(20px,6vw,46px)}
+.letter-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
 .letter-head .num{
-  width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;
-  color:var(--navy);font-size:20px;font-weight:700;
-  background:linear-gradient(135deg,var(--gold-2),var(--orange));box-shadow:0 8px 22px -10px rgba(242,160,92,.9)
+  width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;
+  color:var(--ink);font-size:19px;background:linear-gradient(135deg,var(--gold-2),var(--amber));
 }
 .letter-head h3{margin:0;font-size:17px;letter-spacing:.1em;color:var(--gold-2)}
 .letter-head p{margin:2px 0 0;font-size:12px;color:rgba(255,247,232,.55);letter-spacing:.08em}
 .letter-body p{
   margin:0 0 20px;font-size:clamp(15px,3.9vw,16.5px);line-height:2.05;
-  color:rgba(255,249,236,.9);letter-spacing:.025em;text-align:justify;
+  color:rgba(255,249,236,.9);letter-spacing:.02em;text-align:justify;
 }
 .letter-body p:first-child{font-size:17px;font-weight:600;color:var(--gold-2)}
-.letter-sign{
-  margin-top:32px;padding-top:22px;border-top:1px dashed var(--line);
-  text-align:right;font-size:16px;letter-spacing:.14em;color:var(--gold);
-}
-.quote-deco{
-  margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
-}
-.quote-deco span{
-  font-size:12px;letter-spacing:.1em;color:rgba(255,247,232,.72);
-  padding:6px 14px;border-radius:999px;border:1px solid rgba(246,211,139,.22);background:rgba(255,250,238,.05)
-}
+.letter-sign{margin-top:30px;padding-top:20px;border-top:1px dashed var(--line);text-align:right;font-size:16px;letter-spacing:.12em;color:var(--gold)}
+.quote-deco{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.quote-deco span{font-size:12px;letter-spacing:.1em;color:rgba(255,247,232,.72);padding:6px 14px;border-radius:999px;border:1px solid var(--line)}
 
-/* ---------- 3. 图片展示（漫画分镜 / 可滑动卡片） ---------- */
-.gallery-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:22px}
-.gallery-head div{min-width:0}
-.gallery-arrows{display:flex;gap:8px;flex:none}
-.arrow{
-  width:42px;height:42px;border-radius:50%;border:1px solid var(--line);color:var(--gold-2);
-  background:rgba(255,250,238,.08);font-size:17px;display:grid;place-items:center;transition:.2s
-}
-.arrow:hover{background:rgba(246,211,139,.2)}
-.rail{
-  display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 20px;
-  margin:0 -20px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
-  -webkit-overflow-scrolling:touch;
-}
-.rail::-webkit-scrollbar{height:5px}
-.rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
-.panel{
-  flex:0 0 min(74vw,290px);scroll-snap-align:center;position:relative;
-  border-radius:18px;overflow:hidden;border:1px solid rgba(255,240,210,.24);
-  background:linear-gradient(155deg,rgba(255,250,238,.11),rgba(255,250,238,.03));
-  box-shadow:var(--shadow);transform:rotate(-0.6deg);transition:transform .3s,box-shadow .3s;
-}
-.panel:nth-child(even){transform:rotate(0.7deg)}
-.panel:hover{transform:rotate(0deg) translateY(-4px);box-shadow:0 28px 60px -24px rgba(0,0,0,.85)}
-.panel::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(112deg,transparent 0 26px,rgba(255,246,222,.06) 26px 27px);
-  opacity:.5;
-}
-.panel .shot{height:min(102vw,380px);position:relative}
-.panel .shot img{object-position:center 14%}
-.panel .tag{
-  position:absolute;top:10px;left:10px;z-index:2;padding:4px 10px;border-radius:8px;
-  font-size:11px;letter-spacing:.16em;color:var(--navy);font-weight:700;
-  background:linear-gradient(135deg,var(--gold-2),var(--orange));box-shadow:0 4px 12px rgba(0,0,0,.3)
-}
-.panel .caption{
-  position:relative;z-index:2;padding:14px 16px 16px;font-size:14px;letter-spacing:.06em;
-  color:var(--cream);border-top:1px solid rgba(246,211,139,.2);
-  background:linear-gradient(180deg,rgba(14,29,54,.55),rgba(14,29,54,.9));
-}
-.gallery-tip{margin:6px 0 0;text-align:center;font-size:12px;letter-spacing:.12em;color:rgba(255,247,232,.5)}
-
-/* ---------- 4. 互动：蛋糕 + 留言板 ---------- */
-.cake-stage{
-  padding:34px 20px 28px;text-align:center;overflow:hidden;position:relative;
-}
-.cake-stage::before{
-  content:"";position:absolute;top:-60px;left:50%;width:380px;height:380px;transform:translateX(-50%);
-  background:radial-gradient(circle,rgba(246,211,139,.22),transparent 66%);pointer-events:none;
-}
-.cake-hint{margin:0 0 18px;font-size:13px;letter-spacing:.14em;color:var(--gold-2)}
+/* ---------- 3. 蛋糕与留言 ---------- */
+.cake-stage{padding:36px 20px 28px;text-align:center}
+.cake-hint{margin:0 0 18px;font-size:13px;letter-spacing:.12em;color:var(--gold-2)}
 .cake-btn{
-  display:block;margin:0 auto;padding:0;border:0;background:none;position:relative;
-  width:min(72vw,240px);transition:transform .25s;
+  display:block;margin:0 auto;padding:0;border:0;background:none;
+  width:min(64vw,210px);transition:transform .25s;
 }
-.cake-btn:hover{transform:translateY(-3px) scale(1.02)}
+.cake-btn:hover{transform:translateY(-2px)}
 .cake-btn:active{transform:scale(.97)}
-.cake-btn svg{width:100%;height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
-.flame{transform-origin:center bottom;animation:flicker 1.1s ease-in-out infinite alternate}
-.flame:nth-of-type(2n){animation-delay:.25s}
-@keyframes flicker{0%{transform:scale(.92) translateY(1px);opacity:.9}100%{transform:scale(1.1) translateY(-2px);opacity:1}}
-.cake-btn.blown .flame{opacity:0;transform:scale(.2) translateY(6px);animation:none;transition:.45s}
+.cake-btn svg{width:100%;height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
+.flame{transform-origin:center bottom;animation:flicker 1.2s ease-in-out infinite alternate}
+.flame:nth-of-type(2n){animation-delay:.3s}
+@keyframes flicker{0%{transform:scale(.94) translateY(1px);opacity:.88}100%{transform:scale(1.08) translateY(-2px);opacity:1}}
+.cake-btn.blown .flame{opacity:0;transform:scale(.2) translateY(5px);animation:none;transition:.45s}
 .smoke{opacity:0;transition:opacity .4s}
-.cake-btn.blown .smoke{opacity:1;animation:smokeUp 1.5s ease-out forwards}
-@keyframes smokeUp{0%{transform:translateY(0);opacity:0}25%{opacity:.65}100%{transform:translateY(-26px);opacity:0}}
+.cake-btn.blown .smoke{opacity:1;animation:smokeUp 1.4s ease-out forwards}
+@keyframes smokeUp{0%{transform:translateY(0);opacity:0}25%{opacity:.55}100%{transform:translateY(-22px);opacity:0}}
 .cake-word{
-  margin:18px auto 0;font-size:clamp(26px,7vw,42px);font-weight:700;letter-spacing:.16em;
-  background:linear-gradient(110deg,#fff6dc,var(--gold) 48%,var(--orange));
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  opacity:0;transform:translateY(10px) scale(.94);transition:.6s cubic-bezier(.22,1.2,.36,1);
+  margin:18px auto 0;font-size:clamp(26px,7vw,40px);font-weight:700;letter-spacing:.16em;color:var(--gold);
+  opacity:0;transform:translateY(8px);transition:.55s ease;
 }
-.cake-word.show{opacity:1;transform:none;text-shadow:0 0 32px rgba(246,211,139,.35)}
-.board{margin-top:34px;padding:clamp(20px,5vw,32px)}
-.board-title{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:16px;letter-spacing:.1em;color:var(--gold-2)}
-.board-title small{font-size:11px;color:rgba(255,247,232,.5);letter-spacing:.06em;font-weight:400}
+.cake-word.show{opacity:1;transform:none;text-shadow:0 0 28px rgba(243,207,142,.32)}
+.board{margin-top:30px;padding:clamp(20px,5vw,30px)}
+.board-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;font-size:16px;letter-spacing:.1em;color:var(--gold-2)}
+.board-title small{font-size:11px;color:rgba(255,247,232,.48);letter-spacing:.06em;font-weight:400}
 .msg-form{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
 .msg-form textarea{
-  width:100%;min-height:84px;resize:vertical;padding:12px 14px;border-radius:14px;
-  border:1px solid rgba(255,240,210,.24);background:rgba(255,250,238,.08);color:var(--cream);
+  width:100%;min-height:84px;resize:vertical;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(255,248,232,.06);color:var(--cream);
   font-size:15px;line-height:1.6;outline:none;transition:.2s;
 }
-.msg-form textarea:focus{border-color:var(--gold);background:rgba(255,250,238,.13)}
-.msg-form textarea::placeholder{color:rgba(255,247,232,.4)}
+.msg-form textarea:focus{border-color:var(--gold);background:rgba(255,248,232,.1)}
+.msg-form textarea::placeholder{color:rgba(255,247,232,.38)}
 .msg-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .msg-count{font-size:11px;color:rgba(255,247,232,.48);letter-spacing:.08em}
-.msg-form .btn{min-height:46px;padding:0 24px;font-size:13px}
+.msg-form .btn{min-height:46px;padding:0 22px;font-size:13px}
 .msg-list{display:grid;gap:10px}
 .msg{
-  padding:13px 16px;border-radius:14px;font-size:14px;line-height:1.7;
-  background:rgba(255,250,238,.07);border:1px solid rgba(255,240,210,.16);
+  padding:13px 16px;border-radius:12px;font-size:14px;line-height:1.7;
+  background:rgba(255,248,232,.05);border:1px solid rgba(243,207,142,.14);
   color:rgba(255,249,236,.9);word-break:break-word;animation:msgIn .35s ease both;
 }
-.msg.preset{border-left:2px solid var(--gold)}
-.msg.mine{border-left:2px solid var(--orange);background:rgba(242,160,92,.1)}
+.msg.preset,.msg.mine{border-left:2px solid var(--gold)}
 .msg .who{display:block;margin-bottom:3px;font-size:11px;letter-spacing:.14em;color:var(--gold)}
 @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-/* ---------- 5. 结尾页 ---------- */
-#ending{min-height:78svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 20px 90px}
-.end-inner{position:relative;z-index:2}
-.end-star{font-size:34px;color:var(--gold);margin-bottom:18px;display:block;animation:twinkle 3s ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
-.end-title{
-  margin:0 0 16px;font-size:clamp(34px,9vw,58px);font-weight:700;letter-spacing:.1em;
-  background:linear-gradient(110deg,#fff8e8,var(--gold) 48%,var(--orange));
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.end-sub{margin:0 0 34px;font-size:15px;letter-spacing:.14em;color:rgba(255,247,232,.78)}
-.end-foot{margin:40px 0 0;font-size:11px;letter-spacing:.16em;color:rgba(255,247,232,.42)}
+/* ---------- 4. 结尾页 ---------- */
+#ending{min-height:76svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 20px 90px}
+.end-inner{position:relative;z-index:1}
+.end-star{font-size:30px;color:var(--gold);margin-bottom:16px;display:block;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.1)}}
+.end-title{margin:0 0 14px;font-size:clamp(32px,8.5vw,54px);font-weight:700;letter-spacing:.08em;color:var(--gold-2)}
+.end-sub{margin:0 0 32px;font-size:15px;letter-spacing:.12em;color:rgba(255,247,232,.78)}
+.end-foot{margin:38px 0 0;font-size:11px;letter-spacing:.14em;color:rgba(255,247,232,.42)}
 
-/* ---------- 全屏烟花 / 彩带图层 ---------- */
+/* ---------- 全屏烟花 / 彩带 ---------- */
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none;display:none}
 #fx.on{display:block}
 .toast{
   position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
   z-index:60;padding:10px 20px;border-radius:999px;font-size:13px;letter-spacing:.08em;
-  color:var(--navy);background:linear-gradient(135deg,var(--gold-2),var(--gold));
+  color:var(--ink);background:linear-gradient(135deg,var(--gold-2),var(--gold));
   box-shadow:0 12px 30px -10px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.3s;
 }
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @media (max-width:600px){
-  .sec-pad{padding:74px 0 64px}
-  .gallery-head{align-items:flex-start;flex-direction:column}
+  .sec-pad{padding:72px 0 60px}
   .top-nav a{padding:6px 9px;font-size:11px}
-  .panel{flex-basis:78vw}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -312,7 +196,6 @@ img{display:block;max-width:100%}
 <nav class="top-nav" aria-label="页面导航">
   <a href="#intro">开场</a>
   <a href="#letter">祝福</a>
-  <a href="#gallery">画面</a>
   <a href="#interact">蛋糕与留言</a>
   <a href="#ending">结尾</a>
 </nav>
@@ -320,16 +203,10 @@ img{display:block;max-width:100%}
 <main>
   <!-- 1. 开场页 -->
   <section id="intro">
-    <div class="hero-bg">
-      <div class="img-wrap" id="heroWrap">
-        <div class="fallback"><span class="star">✦</span><b>夏斐 · FELIX</b><small>时光代理人 · 生日祝福主题</small></div>
-        <img id="heroImg" alt="夏斐主题视觉" referrerpolicy="no-referrer">
-      </div>
-    </div>
-    <div class="hero-ray" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
     <canvas id="dust" aria-hidden="true"></canvas>
     <div class="hero-inner">
-      <span class="hero-badge" id="heroBadge">HAPPY BIRTHDAY · 2027</span>
+      <span class="hero-badge" id="heroBadge"></span>
       <h1 class="hero-title" id="heroTitle"></h1>
       <p class="hero-sub" id="heroSub"></p>
       <button class="btn" id="startBtn" type="button">点击开启生日祝福 <span aria-hidden="true">✦</span></button>
@@ -344,11 +221,11 @@ img{display:block;max-width:100%}
       <h2 class="sec-title">写给你的话</h2>
       <p class="sec-sub">有些话不必说得华丽，认真就够了。</p>
       <div class="divider"><span>✦</span></div>
-      <article class="glass letter-card">
+      <article class="card letter-card">
         <div class="letter-head">
           <div class="num" aria-hidden="true">✉</div>
           <div>
-            <h3 id="letterTo">致宛予宸</h3>
+            <h3 id="letterTo"></h3>
             <p>九年老朋友 · 生日快乐</p>
           </div>
         </div>
@@ -359,88 +236,41 @@ img{display:block;max-width:100%}
     </div>
   </section>
 
-  <!-- 3. 图片展示区 -->
-  <section id="gallery" class="sec-pad">
-    <div class="wrap">
-      <p class="eyebrow">02 · FELIX · LINK CLICK</p>
-      <h2 class="sec-title">夏斐主题画面</h2>
-      <p class="sec-sub">金色的光、蓝色的外套，还有一些想送给你的好心情。</p>
-      <div class="gallery-head">
-        <div><p class="sec-sub" style="margin:0">左右滑动，一张张看 ✧</p></div>
-        <div class="gallery-arrows">
-          <button class="arrow" id="prevBtn" type="button" aria-label="上一张">‹</button>
-          <button class="arrow" id="nextBtn" type="button" aria-label="下一张">›</button>
-        </div>
-      </div>
-      <div class="rail" id="rail" tabindex="0" aria-label="夏斐主题图片卡片"></div>
-      <p class="gallery-tip" id="galleryTip"></p>
-    </div>
-  </section>
-
-  <!-- 4. 互动区域 -->
+  <!-- 3. 互动区域 -->
   <section id="interact" class="sec-pad">
     <div class="wrap">
-      <p class="eyebrow">03 · MAKE A WISH</p>
+      <p class="eyebrow">02 · MAKE A WISH</p>
       <h2 class="sec-title">许个愿，吹蜡烛</h2>
       <p class="sec-sub">点一下蛋糕，把今天的快乐点亮。</p>
       <div class="divider"><span>✦</span></div>
 
-      <div class="glass cake-stage">
-        <p class="cake-hint" id="cakeHint">👆 点一下生日蛋糕，吹灭蜡烛</p>
+      <div class="card cake-stage">
+        <p class="cake-hint" id="cakeHint">点一下生日蛋糕，吹灭蜡烛</p>
         <button class="cake-btn" id="cakeBtn" type="button" aria-label="点击生日蛋糕吹灭蜡烛">
-          <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="生日蛋糕">
+          <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="生日蛋糕">
             <defs>
-              <linearGradient id="plate" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#e7eef8"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#cbd8eb"/>
-              </linearGradient>
-              <linearGradient id="topCream" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#f6d9a8"/>
-              </linearGradient>
-              <linearGradient id="bodyCake" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#f6c78f"/><stop offset=".45" stop-color="#ffe1b4"/><stop offset="1" stop-color="#e5a96a"/>
+              <linearGradient id="cakeBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe0ae"/><stop offset="1" stop-color="#e8b374"/>
               </linearGradient>
               <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fff9d6"/><stop offset=".45" stop-color="#ffd06b"/><stop offset="1" stop-color="#f28c48"/>
+                <stop offset="0" stop-color="#fff9d6"/><stop offset=".5" stop-color="#ffd06b"/><stop offset="1" stop-color="#e8934c"/>
               </linearGradient>
             </defs>
-            <!-- 盘子 -->
-            <ellipse cx="150" cy="218" rx="118" ry="16" fill="#0d1b33" opacity=".35"/>
-            <ellipse cx="150" cy="212" rx="116" ry="14" fill="url(#plate)"/>
-            <ellipse cx="150" cy="208" rx="98" ry="9" fill="#dbe6f4"/>
-            <!-- 底层蛋糕 -->
-            <path d="M56 148 Q150 160 244 148 L244 198 Q150 212 56 198 Z" fill="url(#bodyCake)"/>
-            <path d="M56 150 Q150 164 244 150 L244 160 Q150 174 56 160 Z" fill="url(#topCream)"/>
-            <path d="M62 178 Q150 190 238 178" fill="none" stroke="#e58f62" stroke-width="2.5" stroke-dasharray="6 7" opacity=".7"/>
-            <!-- 上层蛋糕 -->
-            <path d="M86 110 Q150 120 214 110 L214 152 Q150 164 86 152 Z" fill="url(#bodyCake)"/>
-            <path d="M86 112 Q150 124 214 112 L214 122 Q150 134 86 122 Z" fill="url(#topCream)"/>
-            <!-- 奶油滴落 -->
-            <path d="M86 112 Q96 130 106 116 Q114 132 124 118 Q134 134 146 120 Q156 134 166 118 Q178 132 188 116 Q200 130 214 112 L214 106 Q150 118 86 106 Z" fill="#fff7e6"/>
-            <!-- 蓝金点缀 -->
-            <g fill="#2c4d7a">
-              <circle cx="92" cy="176" r="4"/><circle cx="130" cy="182" r="4"/><circle cx="172" cy="182" r="4"/><circle cx="210" cy="176" r="4"/>
-              <circle cx="110" cy="140" r="3.5"/><circle cx="150" cy="144" r="3.5"/><circle cx="190" cy="140" r="3.5"/>
-            </g>
-            <g fill="#f2a05c">
-              <circle cx="110" cy="176" r="3"/><circle cx="150" cy="184" r="3"/><circle cx="190" cy="176" r="3"/>
-            </g>
-            <!-- 蜡烛 -->
+            <ellipse cx="130" cy="174" rx="92" ry="11" fill="rgba(0,0,0,.28)"/>
+            <ellipse cx="130" cy="170" rx="90" ry="10" fill="#f3e4cb"/>
+            <path d="M52 116 Q130 124 208 116 L208 162 Q130 172 52 162 Z" fill="url(#cakeBody)"/>
+            <path d="M52 116 Q130 126 208 116 L208 126 Q130 136 52 126 Z" fill="#fff6e3"/>
+            <path d="M78 142 Q130 148 182 142" fill="none" stroke="#e5a75c" stroke-width="2" stroke-dasharray="4 6" opacity=".7"/>
             <g>
-              <rect x="102" y="60" width="10" height="48" rx="4" fill="#f6d38b"/>
-              <rect x="102" y="60" width="10" height="48" rx="4" fill="none" stroke="#e29a55" stroke-width="1"/>
-              <rect x="131" y="54" width="10" height="54" rx="4" fill="#8fb7e8"/>
-              <rect x="160" y="54" width="10" height="54" rx="4" fill="#f6d38b"/>
-              <rect x="189" y="60" width="10" height="48" rx="4" fill="#8fb7e8"/>
-              <g stroke="#3b4760" stroke-width="1.6"><line x1="107" y1="60" x2="107" y2="52"/><line x1="136" y1="54" x2="136" y2="46"/><line x1="165" y1="54" x2="165" y2="46"/><line x1="194" y1="60" x2="194" y2="52"/></g>
-              <!-- 火焰 -->
-              <g class="flame"><path d="M107 20 Q116 35 107 49 Q98 35 107 20 Z" fill="url(#flameG)"/><ellipse cx="107" cy="41" rx="2.4" ry="5" fill="#fffbe8"/></g>
-              <g class="flame"><path d="M136 14 Q145 29 136 43 Q127 29 136 14 Z" fill="url(#flameG)"/><ellipse cx="136" cy="35" rx="2.4" ry="5" fill="#fffbe8"/></g>
-              <g class="flame"><path d="M165 14 Q174 29 165 43 Q156 29 165 14 Z" fill="url(#flameG)"/><ellipse cx="165" cy="35" rx="2.4" ry="5" fill="#fffbe8"/></g>
-              <g class="flame"><path d="M194 20 Q203 35 194 49 Q185 35 194 20 Z" fill="url(#flameG)"/><ellipse cx="194" cy="41" rx="2.4" ry="5" fill="#fffbe8"/></g>
-              <!-- 熄灭后的轻烟 -->
-              <g class="smoke" fill="none" stroke="#fff4dc" stroke-width="2" stroke-linecap="round" opacity=".6">
-                <path d="M107 46 Q102 38 108 30"/><path d="M136 40 Q131 32 137 24"/>
-                <path d="M165 40 Q170 32 164 24"/><path d="M194 46 Q199 38 193 30"/>
+              <rect x="96" y="74" width="9" height="42" rx="4" fill="#f3cf8e"/>
+              <rect x="125.5" y="70" width="9" height="46" rx="4" fill="#fff0d2"/>
+              <rect x="155" y="74" width="9" height="42" rx="4" fill="#f3cf8e"/>
+              <g stroke="#8a6a48" stroke-width="1.5"><line x1="100.5" y1="74" x2="100.5" y2="66"/><line x1="130" y1="70" x2="130" y2="62"/><line x1="159.5" y1="74" x2="159.5" y2="66"/></g>
+              <g class="flame"><path d="M100.5 38 Q107 51 100.5 63 Q94 51 100.5 38 Z" fill="url(#flameG)"/></g>
+              <g class="flame"><path d="M130 34 Q136.5 47 130 59 Q123.5 47 130 34 Z" fill="url(#flameG)"/></g>
+              <g class="flame"><path d="M159.5 38 Q166 51 159.5 63 Q153 51 159.5 38 Z" fill="url(#flameG)"/></g>
+              <g class="smoke" fill="none" stroke="#fff4dc" stroke-width="1.8" stroke-linecap="round" opacity=".6">
+                <path d="M100.5 60 Q96 52 101 45"/><path d="M130 56 Q126 48 131 41"/><path d="M159.5 60 Q164 52 158 45"/>
               </g>
             </g>
           </svg>
@@ -448,7 +278,7 @@ img{display:block;max-width:100%}
         <p class="cake-word" id="cakeWord">生日快乐</p>
       </div>
 
-      <div class="glass board">
+      <div class="card board">
         <h3 class="board-title">✧ 生日留言板 <small>只保存在你当前这台设备上</small></h3>
         <form class="msg-form" id="msgForm">
           <textarea id="msgInput" maxlength="100" placeholder="写下一句给宛予宸的祝福吧…"></textarea>
@@ -462,13 +292,13 @@ img{display:block;max-width:100%}
     </div>
   </section>
 
-  <!-- 5. 结尾页 -->
+  <!-- 4. 结尾页 -->
   <section id="ending">
     <div class="end-inner">
       <span class="end-star" aria-hidden="true">✦</span>
       <h2 class="end-title" id="endTitle"></h2>
       <p class="end-sub" id="endSub"></p>
-      <button class="btn" id="fireworkBtn" type="button">再放一次烟花 <span aria-hidden="true">🎆</span></button>
+      <button class="btn" id="fireworkBtn" type="button">再放一次烟花 <span aria-hidden="true">✦</span></button>
       <p class="end-foot" id="endFoot"></p>
     </div>
   </section>
@@ -479,9 +309,7 @@ img{display:block;max-width:100%}
 
 <script>
 /* =========================================================
-   可修改配置区：名字、祝福语、图片链接、主题色都在这里
-   图片使用稳定的 GitHub Pages 网络链接，失效时自动显示
-   奶油金 → 深蓝渐变与文字兜底
+   可修改配置区：名字、祝福语、留言、结尾文案都在这里
    ========================================================= */
 const DATA = {
   name: '宛予宸',
@@ -501,14 +329,6 @@ const DATA = {
     '生日快乐，宛予宸。谢谢你做了我九年的老朋友，往后的日子，也继续一起往前走吧。'
   ],
   tags: ['闪闪发光', '保持热爱', '勇敢向前', '平安快乐'],
-  images: [
-    { src: 'https://uoxiaohei.github.io/Birthday/img/hero.jpg',    caption: '愿你永远闪闪发光',             tag: '01' },
-    { src: 'https://uoxiaohei.github.io/Birthday/img/poster.jpg',  caption: '新的一岁，继续勇敢向前',       tag: '02' },
-    { src: 'https://uoxiaohei.github.io/Birthday/img/stand1.jpg',  caption: '保持热爱，走向自己的光',       tag: '03' },
-    { src: 'https://uoxiaohei.github.io/Birthday/img/stand2.jpg',  caption: '被温柔和好运轻轻包围',         tag: '04' },
-    { src: 'https://uoxiaohei.github.io/Birthday/img/stand3.jpg',  caption: '认识 9 年，是很珍贵的事',      tag: '05' },
-    { src: 'https://uoxiaohei.github.io/Birthday/img/stand4.jpg',  caption: '愿每一天都明亮又自在',         tag: '06' }
-  ],
   presetMessages: [
     '愿你永远被温柔和好运包围。',
     '新的一岁，继续闪闪发光。',
@@ -516,7 +336,7 @@ const DATA = {
   ],
   endTitle: '生日快乐，宛予宸',
   endSub: '认识 9 年，是很珍贵的事。',
-  endFoot: '夏斐主题生日祝福 · 只送给最好的朋友'
+  endFoot: '致我最好的朋友 · 宛予宸'
 };
 
 (function () {
@@ -537,33 +357,7 @@ const DATA = {
   $('endSub').textContent = DATA.endSub;
   $('endFoot').textContent = DATA.endFoot;
 
-  /* ---------- 图片 + 兜底 ---------- */
-  function bindImage(img) {
-    img.addEventListener('error', () => img.classList.add('broken'));
-    if (img.complete && img.naturalWidth === 0) img.classList.add('broken');
-  }
-  const heroImg = $('heroImg');
-  bindImage(heroImg);
-  heroImg.src = DATA.images[0].src;
-
-  const rail = $('rail');
-  rail.innerHTML = DATA.images.map((it, i) => (
-    '<div class="panel">' +
-      '<div class="img-wrap shot">' +
-        '<div class="fallback"><span class="star">✦</span><b>夏斐 · FELIX</b><small>时光代理人</small></div>' +
-        '<img src="' + esc(it.src) + '" alt="夏斐主题画面 ' + (i + 1) + '" loading="lazy" referrerpolicy="no-referrer">' +
-        '<span class="tag">PANEL ' + esc(it.tag) + '</span>' +
-      '</div>' +
-      '<div class="caption">' + esc(it.caption) + '</div>' +
-    '</div>'
-  )).join('');
-  Array.from(rail.querySelectorAll('img')).forEach(bindImage);
-  $('galleryTip').textContent = '共 ' + DATA.images.length + ' 张夏斐主题画面 · 图片仅作氛围装饰';
-  const step = () => Math.min(320, Math.max(240, rail.firstElementChild ? rail.firstElementChild.getBoundingClientRect().width + 16 : 290));
-  $('prevBtn').addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
-  $('nextBtn').addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
-
-  /* ---------- 开场金色微光粒子 ---------- */
+  /* ---------- 开场柔和金色微光 ---------- */
   if (!reduced) {
     const cv = $('dust'), ctx = cv.getContext('2d');
     let W = 0, H = 0, dots = [], raf = 0;
@@ -572,41 +366,33 @@ const DATA = {
       W = window.innerWidth; H = $('intro').offsetHeight || window.innerHeight;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.min(95, Math.round(W * H / 12000));
+      const n = Math.min(70, Math.round(W * H / 16000));
       dots = Array.from({ length: n }, () => ({
         x: Math.random() * W, y: Math.random() * H,
-        r: 0.6 + Math.random() * 2.1, vy: -0.12 - Math.random() * 0.42,
-        vx: (Math.random() - 0.5) * 0.24, ph: Math.random() * 6.28,
-        sp: 0.6 + Math.random() * 1.6, gold: Math.random() < 0.72
+        r: 0.7 + Math.random() * 1.7, vy: -0.1 - Math.random() * 0.32,
+        vx: (Math.random() - 0.5) * 0.18, ph: Math.random() * 6.28,
+        sp: 0.6 + Math.random() * 1.4
       }));
     }
     function tickDust(ts) {
       if (document.hidden) { raf = requestAnimationFrame(tickDust); return; }
       ctx.clearRect(0, 0, W, H);
       for (const d of dots) {
-        d.y += d.vy; d.x += d.vx + Math.sin(ts * 0.0006 + d.ph) * 0.16;
+        d.y += d.vy; d.x += d.vx + Math.sin(ts * 0.0006 + d.ph) * 0.12;
         if (d.y < -8) { d.y = H + 8; d.x = Math.random() * W; }
         if (d.x < -8) d.x = W + 8; else if (d.x > W + 8) d.x = -8;
-        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(ts * 0.0015 * d.sp + d.ph));
-        ctx.fillStyle = d.gold ? 'rgba(255,226,162,' + a.toFixed(3) + ')' : 'rgba(255,255,255,' + (a * 0.7).toFixed(3) + ')';
+        const a = 0.2 + 0.45 * (0.5 + 0.5 * Math.sin(ts * 0.0015 * d.sp + d.ph));
+        ctx.fillStyle = 'rgba(255,226,162,' + a.toFixed(3) + ')';
         ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.2832); ctx.fill();
-        if (d.r > 1.7 && a > 0.55) {
-          ctx.strokeStyle = 'rgba(255,236,190,' + (a * 0.5).toFixed(3) + ')';
-          ctx.lineWidth = 0.7;
-          ctx.beginPath();
-          ctx.moveTo(d.x - d.r * 2.4, d.y); ctx.lineTo(d.x + d.r * 2.4, d.y);
-          ctx.moveTo(d.x, d.y - d.r * 2.4); ctx.lineTo(d.x, d.y + d.r * 2.4);
-          ctx.stroke();
-        }
       }
       raf = requestAnimationFrame(tickDust);
     }
     resizeDust(); window.addEventListener('resize', resizeDust); raf = requestAnimationFrame(tickDust);
   }
 
-  /* ---------- 全屏烟花 + 彩带 ---------- */
+  /* ---------- 全屏金色烟花 + 彩带 ---------- */
   const fx = $('fx'), fctx = fx.getContext('2d');
-  const COLS = ['255,225,155', '246,184,108', '255,250,230', '150,196,242', '255,161,120'];
+  const COLS = ['255,226,162', '243,207,142', '255,250,235', '229,167,92'];
   let FW = 0, FH = 0, fDpr = 1, shells = [], sparks = [], ribbons = [], fxRaf = 0, fxUntil = 0;
 
   function resizeFx() {
@@ -617,22 +403,22 @@ const DATA = {
   }
   function boom(x, y) {
     const col = COLS[(Math.random() * COLS.length) | 0];
-    const n = reduced ? 26 : 62;
+    const n = reduced ? 24 : 56;
     for (let i = 0; i < n; i++) {
       const a = (i / n) * 6.2832 + (Math.random() - .5) * .12;
-      const s = (60 + Math.random() * 190) * (Math.min(FW, FH) < 500 ? .7 : 1);
+      const s = (60 + Math.random() * 180) * (Math.min(FW, FH) < 500 ? .7 : 1);
       sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0,
-        max: 0.9 + Math.random() * 0.9, r: 1.2 + Math.random() * 1.6, col });
+        max: 0.9 + Math.random() * 0.85, r: 1.2 + Math.random() * 1.4, col });
     }
   }
   function confetti() {
-    const n = reduced ? 24 : 70;
+    const n = reduced ? 20 : 56;
     for (let i = 0; i < n; i++) {
       ribbons.push({ x: Math.random() * FW, y: -20 - Math.random() * 180,
-        vx: (Math.random() - .5) * 90, vy: 80 + Math.random() * 140,
-        w: 5 + Math.random() * 6, h: 9 + Math.random() * 12,
-        rot: Math.random() * 6.28, vr: (Math.random() - .5) * 7,
-        col: COLS[(Math.random() * COLS.length) | 0], life: 0, max: 3.4 + Math.random() * 1.6 });
+        vx: (Math.random() - .5) * 80, vy: 75 + Math.random() * 130,
+        w: 4 + Math.random() * 5, h: 8 + Math.random() * 10,
+        rot: Math.random() * 6.28, vr: (Math.random() - .5) * 6,
+        col: COLS[(Math.random() * COLS.length) | 0], life: 0, max: 3.2 + Math.random() * 1.4 });
     }
   }
   function launch() {
@@ -682,8 +468,8 @@ const DATA = {
     resizeFx(); fx.classList.add('on');
     const dur = (seconds || 4.2) * 1000;
     fxUntil = Math.max(fxUntil, performance.now() + dur);
-    const count = reduced ? 3 : 9;
-    for (let i = 0; i < count; i++) setTimeout(launch, i * 260);
+    const count = reduced ? 3 : 8;
+    for (let i = 0; i < count; i++) setTimeout(launch, i * 280);
     confetti();
     if (!fxRaf) fxRaf = requestAnimationFrame(fxTick);
   }
@@ -699,7 +485,7 @@ const DATA = {
   cakeBtn.addEventListener('click', () => {
     cakeBtn.classList.add('blown');
     cakeWord.classList.add('show');
-    $('cakeHint').textContent = '✨ 愿望已经放好了，生日快乐';
+    $('cakeHint').textContent = '愿望已经放好了，生日快乐';
     celebrate(4.8);
   });
 
