@@ -9,7 +9,7 @@
 <style>
 /* =========================================================
    生日祝福页 · 暖黄主题
-   想改配色只改 :root；想改名字、祝福语、留言改底部 DATA 对象
+   想改配色只改 :root；想改名字、祝福语改底部 DATA 对象
    ========================================================= */
 :root{
   --bg:#241a12;
@@ -136,32 +136,11 @@ button{cursor:pointer}
 .cake-btn:active{transform:scale(.98)}
 .cake-btn:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
 .cake-btn svg{width:100%;height:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.38))}
-.flame{transform-origin:center bottom;animation:flicker 1.2s ease-in-out infinite alternate}
-.flame:nth-of-type(2n){animation-delay:.3s}
-@keyframes flicker{0%{transform:scale(.94) translateY(1px);opacity:.88}100%{transform:scale(1.08) translateY(-2px);opacity:1}}
-.cake-btn.blown .flame{opacity:0;transform:scale(.2) translateY(5px);animation:none;transition:.45s}
-.cake-btn.blown .glow{opacity:0;transition:.45s}
-.smoke{opacity:0;transition:opacity .4s}
-.cake-btn.blown .smoke{opacity:1;animation:smokeUp 1.4s ease-out forwards}
-@keyframes smokeUp{0%{transform:translateY(0);opacity:0}25%{opacity:.55}100%{transform:translateY(-22px);opacity:0}}
 .cake-word{
   margin:14px auto 0;font-size:clamp(26px,7vw,40px);font-weight:700;letter-spacing:.16em;color:var(--gold);
   opacity:0;transform:translateY(8px);transition:.55s ease;
 }
 .cake-word.show{opacity:1;transform:none;text-shadow:0 0 28px rgba(243,207,142,.32)}
-.board{margin-top:30px;padding:clamp(20px,5vw,30px)}
-.board-title{
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;
-  font-size:16px;letter-spacing:.1em;color:var(--gold-2);
-}
-.board-title small{font-size:11px;color:rgba(255,247,232,.48);letter-spacing:.06em;font-weight:400}
-.msg-list{display:grid;gap:10px}
-.msg{
-  padding:15px 18px;border-radius:12px;font-size:14.5px;line-height:1.75;
-  background:rgba(255,248,232,.045);border:1px solid rgba(243,207,142,.14);
-  color:rgba(255,249,236,.92);word-break:break-word;text-wrap:pretty;
-}
-.msg .who{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.16em;color:var(--gold)}
 
 /* ---------- 4. 结尾页 ---------- */
 #ending{min-height:76svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 20px 90px}
@@ -193,7 +172,7 @@ button{cursor:pointer}
 <nav class="top-nav" aria-label="页面导航">
   <a href="#intro">开场</a>
   <a href="#letter">祝福</a>
-  <a href="#interact">蛋糕与留言</a>
+  <a href="#interact">生日蛋糕</a>
   <a href="#ending">结尾</a>
 </nav>
 
@@ -242,13 +221,13 @@ button{cursor:pointer}
   <section id="interact" class="sec-pad">
     <div class="wrap">
       <p class="eyebrow">02 · MAKE A WISH</p>
-      <h2 class="sec-title">许个愿，吹蜡烛</h2>
+      <h2 class="sec-title">许个愿，点亮这一刻</h2>
       <p class="sec-sub">点一下蛋糕，把今天的快乐点亮。</p>
       <div class="divider"><span class="mark"></span></div>
 
       <div class="card cake-stage">
-        <p class="cake-hint" id="cakeHint">点一下生日蛋糕，吹灭蜡烛</p>
-        <button class="cake-btn" id="cakeBtn" type="button" aria-label="点击生日蛋糕吹灭蜡烛">
+        <p class="cake-hint" id="cakeHint">点一下生日蛋糕，点亮今天的祝福</p>
+        <button class="cake-btn" id="cakeBtn" type="button" aria-label="点击生日蛋糕点亮祝福">
           <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三层奶油生日蛋糕">
             <defs>
               <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
@@ -266,21 +245,8 @@ button{cursor:pointer}
               <linearGradient id="ganache" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#f7cf96"/><stop offset=".55" stop-color="#e6ab68"/><stop offset="1" stop-color="#cf8d4d"/>
               </linearGradient>
-              <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fffce6"/><stop offset=".45" stop-color="#ffd36e"/><stop offset="1" stop-color="#e89048"/>
-              </linearGradient>
-              <radialGradient id="halo">
-                <stop offset="0" stop-color="#ffd98c" stop-opacity=".65"/><stop offset="1" stop-color="#ffd98c" stop-opacity="0"/>
-              </radialGradient>
-              <pattern id="candleStripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
-                <rect width="10" height="10" fill="#fff1d3"/>
-                <rect width="4" height="10" fill="#e7b46e"/>
-              </pattern>
               <clipPath id="clipTop"><path d="M140 128 Q210 138 280 128 L280 174 Q210 184 140 174 Z"/></clipPath>
             </defs>
-
-            <!-- 烛光氛围 -->
-            <ellipse class="glow" cx="210" cy="66" rx="120" ry="62" fill="url(#halo)"/>
 
             <!-- 陶瓷盘与投影 -->
             <ellipse cx="210" cy="322" rx="168" ry="20" fill="#120b06" opacity=".42"/>
@@ -293,10 +259,6 @@ button{cursor:pointer}
             <path d="M66 228 Q210 242 354 228 L354 240 Q210 254 66 240 Z" fill="url(#cream)"/>
             <path d="M70 264 Q210 278 350 264" fill="none" stroke="#fff2d8" stroke-width="5" opacity=".55"/>
             <path d="M72 267 Q210 281 348 267" fill="none" stroke="#a96c38" stroke-width="1" opacity=".28"/>
-            <!-- 底层裱花贝壳边 -->
-            <g fill="url(#cream)" stroke="#e6cba6" stroke-width=".7">
-              <path d="M66 232 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 Z"/>
-            </g>
             <g fill="#e5a75c" opacity=".9">
               <circle cx="88" cy="278" r="2.6"/><circle cx="134" cy="283" r="2.6"/><circle cx="182" cy="286" r="2.6"/>
               <circle cx="230" cy="286" r="2.6"/><circle cx="278" cy="283" r="2.6"/><circle cx="326" cy="278" r="2.6"/>
@@ -317,6 +279,10 @@ button{cursor:pointer}
             <g fill="#fff4dc">
               <circle cx="128" cy="224" r="2.2"/><circle cx="168" cy="228" r="2.2"/><circle cx="210" cy="230" r="2.2"/>
               <circle cx="252" cy="228" r="2.2"/><circle cx="292" cy="224" r="2.2"/>
+            </g>
+            <!-- 底层裱花贝壳边 -->
+            <g fill="url(#cream)" stroke="#e6cba6" stroke-width=".7">
+              <path d="M66 232 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 q-8 6 -16 0 Z"/>
             </g>
 
             <!-- 顶层蛋糕 -->
@@ -349,33 +315,9 @@ button{cursor:pointer}
               <circle cx="152" cy="127" r="2"/><circle cx="190" cy="133" r="2"/><circle cx="230" cy="133" r="2"/><circle cx="268" cy="127" r="2"/>
             </g>
 
-            <!-- 蜡烛（螺旋纹 + 烛芯 + 火焰） -->
-            <g>
-              <rect x="166" y="72" width="10" height="52" rx="3" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".7"/>
-              <rect x="192" y="64" width="10" height="60" rx="3" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".7"/>
-              <rect x="218" y="64" width="10" height="60" rx="3" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".7"/>
-              <rect x="244" y="72" width="10" height="52" rx="3" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".7"/>
-              <g stroke="#5c422b" stroke-width="1.6" stroke-linecap="round">
-                <line x1="171" y1="72" x2="171" y2="65"/><line x1="197" y1="64" x2="197" y2="57"/>
-                <line x1="223" y1="64" x2="223" y2="57"/><line x1="249" y1="72" x2="249" y2="65"/>
-              </g>
-              <g class="flame"><path d="M171 32 Q179 48 171 62 Q163 48 171 32 Z" fill="url(#flameG)"/><ellipse cx="171" cy="53" rx="2" ry="4.5" fill="#fffdf0"/></g>
-              <g class="flame"><path d="M197 24 Q205 40 197 54 Q189 40 197 24 Z" fill="url(#flameG)"/><ellipse cx="197" cy="45" rx="2" ry="4.5" fill="#fffdf0"/></g>
-              <g class="flame"><path d="M223 24 Q231 40 223 54 Q215 40 223 24 Z" fill="url(#flameG)"/><ellipse cx="223" cy="45" rx="2" ry="4.5" fill="#fffdf0"/></g>
-              <g class="flame"><path d="M249 32 Q257 48 249 62 Q241 48 249 32 Z" fill="url(#flameG)"/><ellipse cx="249" cy="53" rx="2" ry="4.5" fill="#fffdf0"/></g>
-              <g class="smoke" fill="none" stroke="#fff4dc" stroke-width="1.8" stroke-linecap="round" opacity=".6">
-                <path d="M171 60 Q166 51 172 43"/><path d="M197 52 Q192 43 198 35"/>
-                <path d="M223 52 Q228 43 222 35"/><path d="M249 60 Q254 51 248 43"/>
-              </g>
-            </g>
           </svg>
         </button>
         <p class="cake-word" id="cakeWord">生日快乐</p>
-      </div>
-
-      <div class="card board">
-        <h3 class="board-title"><span class="mark sm" aria-hidden="true"></span>生日祝福 <small>三句想对你说的话</small></h3>
-        <div class="msg-list" id="msgList"></div>
       </div>
     </div>
   </section>
@@ -398,7 +340,7 @@ button{cursor:pointer}
 
 <script>
 /* =========================================================
-   可修改配置区：名字、祝福语、留言、结尾文案都在这里
+   可修改配置区：名字、祝福语、结尾文案都在这里
    ========================================================= */
 const DATA = {
   name: '宛予宸',
@@ -418,11 +360,6 @@ const DATA = {
     '生日快乐，宛予宸。谢谢你做了我九年的老朋友，往后的日子，也继续一起往前走吧。'
   ],
   tags: ['闪闪发光', '保持热爱', '勇敢向前', '平安快乐'],
-  presetMessages: [
-    '愿你永远被温柔和好运包围。',
-    '新的一岁，继续闪闪发光。',
-    '九年友谊，未来也要继续一起走。'
-  ],
   endTitle: '生日快乐，宛予宸',
   endSub: '认识 9 年，是很珍贵的事。',
   endFoot: '致我最好的朋友 · 宛予宸'
@@ -574,14 +511,9 @@ const DATA = {
   cakeBtn.addEventListener('click', () => {
     cakeBtn.classList.add('blown');
     cakeWord.classList.add('show');
-    $('cakeHint').textContent = '愿望已经放好了，生日快乐';
+    $('cakeHint').textContent = '生日快乐，愿今天的欢喜一直留着';
     celebrate(4.8);
   });
-
-  /* ---------- 生日祝福展示 ---------- */
-  $('msgList').innerHTML = DATA.presetMessages.map(t =>
-    '<div class="msg preset"><span class="who">生日祝福</span>' + esc(t) + '</div>'
-  ).join('');
 
   /* ---------- 结尾烟花按钮 ---------- */
   $('fireworkBtn').addEventListener('click', () => celebrate(5.2));
