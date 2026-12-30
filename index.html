@@ -103,6 +103,41 @@ button{cursor:pointer}
 .hero-sub{margin:0 auto 34px;max-width:500px;font-size:clamp(14px,3.8vw,17px);letter-spacing:.06em;color:rgba(255,247,232,.82)}
 .hero-note{margin:18px 0 0;font-size:12px;letter-spacing:.14em;color:rgba(255,247,232,.5)}
 
+/* ---------- 夜空贺礼视频 ---------- */
+#video{padding:44px 0 72px}
+.video-card{
+  width:min(100%,336px);margin:0 auto;padding:10px;border-radius:24px;
+  background:linear-gradient(160deg,rgba(243,207,142,.14),rgba(255,248,232,.03));
+  border:1px solid var(--line);
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.75),0 0 50px -24px rgba(243,207,142,.32);
+}
+.video-frame{
+  position:relative;width:100%;aspect-ratio:640 / 1386;border-radius:16px;overflow:hidden;
+  background:radial-gradient(circle at 50% 32%,rgba(243,207,142,.28),#241a12 72%);
+}
+.video-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.video-fallback{
+  display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:28px;
+  background:radial-gradient(circle at 50% 32%,rgba(243,207,142,.3),#241a12 72%);
+  color:var(--gold-2);font-size:18px;letter-spacing:.12em;line-height:1.9;
+}
+.video-frame.failed video{display:none}
+.video-frame.failed .video-fallback{display:grid}
+.video-play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,242,214,.8);
+  background:rgba(36,26,18,.8);color:var(--gold-2);font-size:13px;letter-spacing:.12em;
+  opacity:0;pointer-events:none;transition:.25s;
+}
+.video-frame.paused .video-play{opacity:1;pointer-events:auto}
+.video-sound{
+  position:absolute;right:12px;bottom:12px;min-height:36px;padding:0 14px;border-radius:999px;
+  border:1px solid rgba(255,242,214,.45);background:rgba(36,26,18,.72);color:var(--gold-2);
+  font-size:12px;letter-spacing:.08em;backdrop-filter:blur(8px);
+}
+.video-next{display:block;margin:26px auto 0}
+.video-note{margin:16px 0 0;text-align:center;font-size:12px;letter-spacing:.12em;color:rgba(255,247,232,.56)}
+
 /* ---------- 2. 祝福正文 ---------- */
 .letter-card{padding:clamp(24px,6vw,44px) clamp(20px,6vw,46px)}
 .letter-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
@@ -183,6 +218,7 @@ button{cursor:pointer}
 
 <nav class="top-nav" aria-label="页面导航">
   <a href="#intro">开场</a>
+  <a href="#video">烟花</a>
   <a href="#letter">祝福</a>
   <a href="#interact">生日蛋糕</a>
   <a href="#ending">结尾</a>
@@ -199,6 +235,26 @@ button{cursor:pointer}
       <p class="hero-sub" id="heroSub"></p>
       <button class="btn" id="startBtn" type="button">点击开启生日祝福</button>
       <p class="hero-note">一封写给老朋友的信，慢慢往下看就好</p>
+    </div>
+  </section>
+
+  <!-- 夜空贺礼视频 -->
+  <section id="video" class="sec-pad">
+    <div class="wrap">
+      <p class="eyebrow">00 · A SURPRISE FOR YOU</p>
+      <h2 class="sec-title">给你放一场生日烟花</h2>
+      <p class="sec-sub">这一整片夜空，都在祝你生日快乐。</p>
+      <div class="divider"><span class="mark"></span></div>
+      <div class="video-card">
+        <div class="video-frame" id="videoFrame">
+          <video id="wishVideo" src="video/birthday.mp4" autoplay muted loop playsinline preload="metadata" aria-label="祝你生日快乐的夜空烟花视频"></video>
+          <div class="video-fallback"><div>生日快乐，宛予宸<br>这一整片夜空都是你的</div></div>
+          <button class="video-play" id="videoPlay" type="button">点击播放</button>
+          <button class="video-sound" id="videoSound" type="button">开启声音</button>
+        </div>
+      </div>
+      <p class="video-note">默认静音循环播放，点右下角可以打开声音</p>
+      <button class="btn video-next" id="videoNext" type="button">继续读给你的信</button>
     </div>
   </section>
 
@@ -595,6 +651,23 @@ const DATA = {
 
   /* ---------- 开场按钮 ---------- */
   $('startBtn').addEventListener('click', () => {
+    $('video').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- 夜空烟花视频 ---------- */
+  const vFrame = $('videoFrame'), v = $('wishVideo'), vSound = $('videoSound'), vPlay = $('videoPlay');
+  v.addEventListener('error', () => vFrame.classList.add('failed'));
+  v.addEventListener('pause', () => { if (!vFrame.classList.contains('failed')) vFrame.classList.add('paused'); });
+  v.addEventListener('play', () => vFrame.classList.remove('paused'));
+  const autoPlay = v.play();
+  if (autoPlay && autoPlay.catch) autoPlay.catch(() => vFrame.classList.add('paused'));
+  vPlay.addEventListener('click', () => { v.play().catch(() => {}); });
+  vSound.addEventListener('click', () => {
+    v.muted = !v.muted;
+    vSound.textContent = v.muted ? '开启声音' : '关闭声音';
+    if (!v.muted && v.paused) v.play().catch(() => {});
+  });
+  $('videoNext').addEventListener('click', () => {
     $('letter').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   });
 
