@@ -125,15 +125,16 @@ button{cursor:pointer}
   color:rgba(255,247,232,.72);padding:6px 14px;border-radius:999px;border:1px solid var(--line);
 }
 
-/* ---------- 3. 蛋糕与留言 ---------- */
-.cake-stage{padding:36px 18px 28px;text-align:center}
+/* ---------- 3. 蛋糕与祝福 ---------- */
+.cake-stage{padding:40px 18px 30px;text-align:center}
 .cake-hint{margin:0 0 14px;font-size:13px;letter-spacing:.12em;color:var(--gold-2)}
 .cake-btn{
   display:block;margin:0 auto;padding:0;border:0;background:none;position:relative;
-  width:min(82vw,340px);transition:transform .25s;
+  width:min(82vw,340px);border-radius:24px;transition:transform .25s;
 }
 .cake-btn:hover{transform:translateY(-2px)}
 .cake-btn:active{transform:scale(.98)}
+.cake-btn:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
 .cake-btn svg{width:100%;height:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.38))}
 .flame{transform-origin:center bottom;animation:flicker 1.2s ease-in-out infinite alternate}
 .flame:nth-of-type(2n){animation-delay:.3s}
@@ -154,26 +155,13 @@ button{cursor:pointer}
   font-size:16px;letter-spacing:.1em;color:var(--gold-2);
 }
 .board-title small{font-size:11px;color:rgba(255,247,232,.48);letter-spacing:.06em;font-weight:400}
-.msg-form{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-.msg-form textarea{
-  width:100%;min-height:84px;resize:vertical;padding:12px 14px;border-radius:12px;
-  border:1px solid var(--line);background:rgba(255,248,232,.06);color:var(--cream);
-  font-size:15px;line-height:1.6;outline:none;transition:.2s;
-}
-.msg-form textarea:focus{border-color:var(--gold);background:rgba(255,248,232,.1)}
-.msg-form textarea::placeholder{color:rgba(255,247,232,.38)}
-.msg-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.msg-count{font-size:11px;color:rgba(255,247,232,.48);letter-spacing:.08em}
-.msg-form .btn{min-height:46px;padding:0 22px;font-size:13px}
 .msg-list{display:grid;gap:10px}
 .msg{
-  padding:13px 16px;border-radius:12px;font-size:14px;line-height:1.7;
-  background:rgba(255,248,232,.05);border:1px solid rgba(243,207,142,.14);
-  color:rgba(255,249,236,.9);word-break:break-word;animation:msgIn .35s ease both;
+  padding:15px 18px;border-radius:12px;font-size:14.5px;line-height:1.75;
+  background:rgba(255,248,232,.045);border:1px solid rgba(243,207,142,.14);
+  color:rgba(255,249,236,.92);word-break:break-word;text-wrap:pretty;
 }
-.msg.preset,.msg.mine{border-left:2px solid var(--gold)}
-.msg .who{display:block;margin-bottom:3px;font-size:11px;letter-spacing:.14em;color:var(--gold)}
-@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg .who{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.16em;color:var(--gold)}
 
 /* ---------- 4. 结尾页 ---------- */
 #ending{min-height:76svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 20px 90px}
@@ -187,13 +175,8 @@ button{cursor:pointer}
 /* ---------- 全屏烟花 / 彩带 ---------- */
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none;display:none}
 #fx.on{display:block}
-.toast{
-  position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
-  z-index:60;padding:10px 20px;border-radius:999px;font-size:13px;letter-spacing:.08em;
-  color:var(--ink);background:linear-gradient(135deg,var(--gold-2),var(--gold));
-  box-shadow:0 12px 30px -10px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.3s;
-}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.btn:focus-visible,.top-nav a:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+.letter-body p,.hero-sub,.sec-sub{text-wrap:pretty}
 
 @media (max-width:600px){
   .sec-pad{padding:72px 0 60px}
@@ -391,14 +374,7 @@ button{cursor:pointer}
       </div>
 
       <div class="card board">
-        <h3 class="board-title"><span class="mark sm" aria-hidden="true"></span>生日留言板 <small>只保存在你当前这台设备上</small></h3>
-        <form class="msg-form" id="msgForm">
-          <textarea id="msgInput" maxlength="100" placeholder="写下一句给宛予宸的祝福吧…"></textarea>
-          <div class="msg-row">
-            <span class="msg-count" id="msgCount">0 / 100</span>
-            <button class="btn" type="submit">留下祝福</button>
-          </div>
-        </form>
+        <h3 class="board-title"><span class="mark sm" aria-hidden="true"></span>生日祝福 <small>三句想对你说的话</small></h3>
         <div class="msg-list" id="msgList"></div>
       </div>
     </div>
@@ -419,7 +395,6 @@ button{cursor:pointer}
 </main>
 
 <canvas id="fx" aria-hidden="true"></canvas>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* =========================================================
@@ -603,44 +578,13 @@ const DATA = {
     celebrate(4.8);
   });
 
-  /* ---------- 本地留言板 ---------- */
-  const STORE = 'birthday_wanyuchen_msgs_v1';
-  const input = $('msgInput'), count = $('msgCount'), list = $('msgList');
-  function readLocal() {
-    try { const a = JSON.parse(localStorage.getItem(STORE) || '[]'); return Array.isArray(a) ? a : []; }
-    catch { return []; }
-  }
-  function renderMsgs() {
-    const mine = readLocal();
-    const html = mine.slice().reverse().map(t =>
-      '<div class="msg mine"><span class="who">访客的祝福</span>' + esc(t) + '</div>'
-    ).concat(DATA.presetMessages.map(t =>
-      '<div class="msg preset"><span class="who">生日祝福</span>' + esc(t) + '</div>'
-    )).join('');
-    list.innerHTML = html;
-  }
-  input.addEventListener('input', () => { count.textContent = input.value.length + ' / 100'; });
-  $('msgForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const val = input.value.trim();
-    if (!val) { showToast('先写一句祝福吧'); return; }
-    const arr = readLocal();
-    if (arr.length >= 60) { showToast('留言板已经满啦'); return; }
-    arr.push(val.slice(0, 100));
-    try { localStorage.setItem(STORE, JSON.stringify(arr)); } catch { }
-    input.value = ''; count.textContent = '0 / 100';
-    renderMsgs(); showToast('祝福已经留在这里啦');
-  });
-  renderMsgs();
+  /* ---------- 生日祝福展示 ---------- */
+  $('msgList').innerHTML = DATA.presetMessages.map(t =>
+    '<div class="msg preset"><span class="who">生日祝福</span>' + esc(t) + '</div>'
+  ).join('');
 
   /* ---------- 结尾烟花按钮 ---------- */
   $('fireworkBtn').addEventListener('click', () => celebrate(5.2));
-
-  let toastTimer = 0;
-  function showToast(msg) {
-    const t = $('toast'); t.textContent = msg; t.classList.add('on');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2200);
-  }
 })();
 </script>
 </body>
