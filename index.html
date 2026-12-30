@@ -40,6 +40,14 @@ section{position:relative}
 button,input,textarea{font-family:inherit}
 button{cursor:pointer}
 
+/* ---------- 纯 CSS 装饰（不使用 emoji） ---------- */
+.mark{
+  display:inline-block;width:7px;height:7px;flex:none;transform:rotate(45deg);
+  background:var(--gold);box-shadow:0 0 10px rgba(243,207,142,.5);
+}
+.mark.sm{width:5px;height:5px;opacity:.8}
+.mark-line{display:inline-flex;align-items:center;gap:8px}
+
 /* ---------- 顶部导航 ---------- */
 .top-nav{
   position:fixed;left:0;right:0;top:0;z-index:30;display:flex;justify-content:center;gap:4px;
@@ -60,7 +68,6 @@ button{cursor:pointer}
 .sec-sub{margin:0 0 30px;font-size:14px;color:rgba(255,247,232,.66);letter-spacing:.04em}
 .divider{display:flex;align-items:center;gap:12px;margin:0 0 30px;color:var(--gold)}
 .divider::before,.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line),transparent)}
-.divider span{font-size:12px;letter-spacing:.16em}
 
 .card{
   background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
@@ -95,15 +102,15 @@ button{cursor:pointer}
 .hero-title .hl{color:var(--gold-2)}
 .hero-sub{margin:0 auto 34px;max-width:500px;font-size:clamp(14px,3.8vw,17px);letter-spacing:.06em;color:rgba(255,247,232,.82)}
 .hero-note{margin:18px 0 0;font-size:12px;letter-spacing:.14em;color:rgba(255,247,232,.5)}
-.hero-spark{color:var(--gold);margin-right:6px}
 
 /* ---------- 2. 祝福正文 ---------- */
 .letter-card{padding:clamp(24px,6vw,44px) clamp(20px,6vw,46px)}
 .letter-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
 .letter-head .num{
   width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;
-  color:var(--ink);font-size:19px;background:linear-gradient(135deg,var(--gold-2),var(--amber));
+  color:var(--ink);background:linear-gradient(135deg,var(--gold-2),var(--amber));
 }
+.letter-head .num svg{width:22px;height:22px}
 .letter-head h3{margin:0;font-size:17px;letter-spacing:.1em;color:var(--gold-2)}
 .letter-head p{margin:2px 0 0;font-size:12px;color:rgba(255,247,232,.55);letter-spacing:.08em}
 .letter-body p{
@@ -113,32 +120,39 @@ button{cursor:pointer}
 .letter-body p:first-child{font-size:17px;font-weight:600;color:var(--gold-2)}
 .letter-sign{margin-top:30px;padding-top:20px;border-top:1px dashed var(--line);text-align:right;font-size:16px;letter-spacing:.12em;color:var(--gold)}
 .quote-deco{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.quote-deco span{font-size:12px;letter-spacing:.1em;color:rgba(255,247,232,.72);padding:6px 14px;border-radius:999px;border:1px solid var(--line)}
+.quote-deco span{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;
+  color:rgba(255,247,232,.72);padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+}
 
 /* ---------- 3. 蛋糕与留言 ---------- */
-.cake-stage{padding:36px 20px 28px;text-align:center}
-.cake-hint{margin:0 0 18px;font-size:13px;letter-spacing:.12em;color:var(--gold-2)}
+.cake-stage{padding:36px 18px 28px;text-align:center}
+.cake-hint{margin:0 0 14px;font-size:13px;letter-spacing:.12em;color:var(--gold-2)}
 .cake-btn{
-  display:block;margin:0 auto;padding:0;border:0;background:none;
-  width:min(64vw,210px);transition:transform .25s;
+  display:block;margin:0 auto;padding:0;border:0;background:none;position:relative;
+  width:min(82vw,340px);transition:transform .25s;
 }
 .cake-btn:hover{transform:translateY(-2px)}
-.cake-btn:active{transform:scale(.97)}
-.cake-btn svg{width:100%;height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
+.cake-btn:active{transform:scale(.98)}
+.cake-btn svg{width:100%;height:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.38))}
 .flame{transform-origin:center bottom;animation:flicker 1.2s ease-in-out infinite alternate}
 .flame:nth-of-type(2n){animation-delay:.3s}
 @keyframes flicker{0%{transform:scale(.94) translateY(1px);opacity:.88}100%{transform:scale(1.08) translateY(-2px);opacity:1}}
 .cake-btn.blown .flame{opacity:0;transform:scale(.2) translateY(5px);animation:none;transition:.45s}
+.cake-btn.blown .glow{opacity:0;transition:.45s}
 .smoke{opacity:0;transition:opacity .4s}
 .cake-btn.blown .smoke{opacity:1;animation:smokeUp 1.4s ease-out forwards}
 @keyframes smokeUp{0%{transform:translateY(0);opacity:0}25%{opacity:.55}100%{transform:translateY(-22px);opacity:0}}
 .cake-word{
-  margin:18px auto 0;font-size:clamp(26px,7vw,40px);font-weight:700;letter-spacing:.16em;color:var(--gold);
+  margin:14px auto 0;font-size:clamp(26px,7vw,40px);font-weight:700;letter-spacing:.16em;color:var(--gold);
   opacity:0;transform:translateY(8px);transition:.55s ease;
 }
 .cake-word.show{opacity:1;transform:none;text-shadow:0 0 28px rgba(243,207,142,.32)}
 .board{margin-top:30px;padding:clamp(20px,5vw,30px)}
-.board-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;font-size:16px;letter-spacing:.1em;color:var(--gold-2)}
+.board-title{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;
+  font-size:16px;letter-spacing:.1em;color:var(--gold-2);
+}
 .board-title small{font-size:11px;color:rgba(255,247,232,.48);letter-spacing:.06em;font-weight:400}
 .msg-form{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
 .msg-form textarea{
@@ -164,7 +178,7 @@ button{cursor:pointer}
 /* ---------- 4. 结尾页 ---------- */
 #ending{min-height:76svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 20px 90px}
 .end-inner{position:relative;z-index:1}
-.end-star{font-size:30px;color:var(--gold);margin-bottom:16px;display:block;animation:twinkle 3s ease-in-out infinite}
+.end-star{display:block;margin:0 auto 18px;width:34px;height:34px;color:var(--gold);animation:twinkle 3s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.1)}}
 .end-title{margin:0 0 14px;font-size:clamp(32px,8.5vw,54px);font-weight:700;letter-spacing:.08em;color:var(--gold-2)}
 .end-sub{margin:0 0 32px;font-size:15px;letter-spacing:.12em;color:rgba(255,247,232,.78)}
@@ -209,8 +223,8 @@ button{cursor:pointer}
       <span class="hero-badge" id="heroBadge"></span>
       <h1 class="hero-title" id="heroTitle"></h1>
       <p class="hero-sub" id="heroSub"></p>
-      <button class="btn" id="startBtn" type="button">点击开启生日祝福 <span aria-hidden="true">✦</span></button>
-      <p class="hero-note"><span class="hero-spark">✧</span>一封写给老朋友的信，慢慢往下看就好</p>
+      <button class="btn" id="startBtn" type="button">点击开启生日祝福</button>
+      <p class="hero-note">一封写给老朋友的信，慢慢往下看就好</p>
     </div>
   </section>
 
@@ -220,10 +234,15 @@ button{cursor:pointer}
       <p class="eyebrow">01 · A LETTER FOR YOU</p>
       <h2 class="sec-title">写给你的话</h2>
       <p class="sec-sub">有些话不必说得华丽，认真就够了。</p>
-      <div class="divider"><span>✦</span></div>
+      <div class="divider"><span class="mark"></span></div>
       <article class="card letter-card">
         <div class="letter-head">
-          <div class="num" aria-hidden="true">✉</div>
+          <div class="num" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+              <path d="M3.5 6.5 12 13l8.5-6.5"/>
+            </svg>
+          </div>
           <div>
             <h3 id="letterTo"></h3>
             <p>九年老朋友 · 生日快乐</p>
@@ -242,35 +261,128 @@ button{cursor:pointer}
       <p class="eyebrow">02 · MAKE A WISH</p>
       <h2 class="sec-title">许个愿，吹蜡烛</h2>
       <p class="sec-sub">点一下蛋糕，把今天的快乐点亮。</p>
-      <div class="divider"><span>✦</span></div>
+      <div class="divider"><span class="mark"></span></div>
 
       <div class="card cake-stage">
         <p class="cake-hint" id="cakeHint">点一下生日蛋糕，吹灭蜡烛</p>
         <button class="cake-btn" id="cakeBtn" type="button" aria-label="点击生日蛋糕吹灭蜡烛">
-          <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="生日蛋糕">
+          <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三层奶油生日蛋糕">
             <defs>
-              <linearGradient id="cakeBody" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#ffe0ae"/><stop offset="1" stop-color="#e8b374"/>
+              <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#f0e2cb"/><stop offset="1" stop-color="#d6c09f"/>
+              </linearGradient>
+              <linearGradient id="cakeDark" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#c8884c"/><stop offset=".22" stop-color="#e9b87c"/><stop offset=".52" stop-color="#f6d29c"/><stop offset=".82" stop-color="#dda366"/><stop offset="1" stop-color="#b6783f"/>
+              </linearGradient>
+              <linearGradient id="cakeMid" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#d59a5c"/><stop offset=".25" stop-color="#f3cf9a"/><stop offset=".55" stop-color="#fff0d2"/><stop offset=".84" stop-color="#e6b47a"/><stop offset="1" stop-color="#c2884d"/>
+              </linearGradient>
+              <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f3dfc0"/>
+              </linearGradient>
+              <linearGradient id="ganache" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f7cf96"/><stop offset=".55" stop-color="#e6ab68"/><stop offset="1" stop-color="#cf8d4d"/>
               </linearGradient>
               <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fff9d6"/><stop offset=".5" stop-color="#ffd06b"/><stop offset="1" stop-color="#e8934c"/>
+                <stop offset="0" stop-color="#fffce6"/><stop offset=".45" stop-color="#ffd36e"/><stop offset="1" stop-color="#e89048"/>
               </linearGradient>
+              <radialGradient id="halo">
+                <stop offset="0" stop-color="#ffd98c" stop-opacity=".65"/><stop offset="1" stop-color="#ffd98c" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="candleStripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+                <rect width="10" height="10" fill="#fff1d3"/>
+                <rect width="4" height="10" fill="#e7b46e"/>
+              </pattern>
+              <clipPath id="clipTop"><path d="M140 128 Q210 138 280 128 L280 174 Q210 184 140 174 Z"/></clipPath>
             </defs>
-            <ellipse cx="130" cy="174" rx="92" ry="11" fill="rgba(0,0,0,.28)"/>
-            <ellipse cx="130" cy="170" rx="90" ry="10" fill="#f3e4cb"/>
-            <path d="M52 116 Q130 124 208 116 L208 162 Q130 172 52 162 Z" fill="url(#cakeBody)"/>
-            <path d="M52 116 Q130 126 208 116 L208 126 Q130 136 52 126 Z" fill="#fff6e3"/>
-            <path d="M78 142 Q130 148 182 142" fill="none" stroke="#e5a75c" stroke-width="2" stroke-dasharray="4 6" opacity=".7"/>
+
+            <!-- 烛光氛围 -->
+            <ellipse class="glow" cx="210" cy="66" rx="120" ry="62" fill="url(#halo)"/>
+
+            <!-- 陶瓷盘与投影 -->
+            <ellipse cx="210" cy="322" rx="168" ry="20" fill="#120b06" opacity=".42"/>
+            <ellipse cx="210" cy="314" rx="166" ry="19" fill="url(#plate)"/>
+            <ellipse cx="210" cy="310" rx="146" ry="14" fill="#e7d5b9" opacity=".85"/>
+            <path d="M70 312 Q210 332 350 312" fill="none" stroke="#fffaf0" stroke-width="1.6" opacity=".65"/>
+
+            <!-- 底层蛋糕 -->
+            <path d="M66 228 Q210 242 354 228 L354 296 Q210 312 66 296 Z" fill="url(#cakeDark)"/>
+            <path d="M66 228 Q210 242 354 228 L354 240 Q210 254 66 240 Z" fill="url(#cream)"/>
+            <path d="M70 264 Q210 278 350 264" fill="none" stroke="#fff2d8" stroke-width="5" opacity=".55"/>
+            <path d="M72 267 Q210 281 348 267" fill="none" stroke="#a96c38" stroke-width="1" opacity=".28"/>
+            <!-- 底层裱花贝壳边 -->
+            <g fill="url(#cream)" stroke="#e6cba6" stroke-width=".7">
+              <path d="M70 232 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q8 -13 16 0 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 q-8 9 -16 3 Z"/>
+            </g>
+            <g fill="#e5a75c" opacity=".9">
+              <circle cx="88" cy="278" r="2.6"/><circle cx="134" cy="283" r="2.6"/><circle cx="182" cy="286" r="2.6"/>
+              <circle cx="230" cy="286" r="2.6"/><circle cx="278" cy="283" r="2.6"/><circle cx="326" cy="278" r="2.6"/>
+            </g>
+
+            <!-- 中层蛋糕 -->
+            <path d="M100 176 Q210 188 320 176 L320 230 Q210 242 100 230 Z" fill="url(#cakeMid)"/>
+            <path d="M100 176 Q210 188 320 176 L320 190 Q210 202 100 190 Z" fill="url(#cream)"/>
+            <!-- 焦糖淋面滴落 -->
+            <path d="M100 176 Q210 188 320 176 L320 188
+              q-8 16 -16 2 q-9 22 -18 3 q-8 10 -16 1 q-10 26 -20 4 q-8 12 -16 2 q-10 20 -19 3
+              q-8 14 -17 2 q-9 24 -19 3 q-8 12 -16 2 q-9 20 -18 3 q-8 10 -16 1 q-9 22 -18 3
+              q-8 12 -16 1 q-8 16 -15 1 Z" fill="url(#ganache)"/>
+            <path d="M102 178 Q210 190 318 178" fill="none" stroke="#fff7e6" stroke-width="2" opacity=".6"/>
+            <!-- 中层中央缎带 -->
+            <path d="M100 214 Q210 226 320 214" fill="none" stroke="#f3cf8e" stroke-width="6" opacity=".85"/>
+            <path d="M100 214 Q210 226 320 214" fill="none" stroke="#fff4dc" stroke-width="1" opacity=".5" stroke-dasharray="3 5"/>
+            <g fill="#fff4dc">
+              <circle cx="128" cy="224" r="2.2"/><circle cx="168" cy="228" r="2.2"/><circle cx="210" cy="230" r="2.2"/>
+              <circle cx="252" cy="228" r="2.2"/><circle cx="292" cy="224" r="2.2"/>
+            </g>
+
+            <!-- 顶层蛋糕 -->
+            <path d="M140 128 Q210 138 280 128 L280 178 Q210 188 140 178 Z" fill="url(#cakeMid)"/>
+            <path d="M140 128 Q210 140 280 128 L280 138 Q210 150 140 138 Z" fill="url(#cream)"/>
+            <!-- 顶层淋面与金箔碎 -->
+            <path d="M140 128 Q210 140 280 128 L280 140
+              q-9 14 -18 2 q-8 18 -17 3 q-9 12 -18 2 q-8 20 -17 3 q-9 12 -18 2 q-8 18 -17 3
+              q-9 12 -17 2 q-8 16 -16 2 Z" fill="url(#ganache)"/>
+            <g clip-path="url(#clipTop)" fill="#fff3d3" opacity=".75">
+              <rect x="158" y="152" width="4" height="2" rx="1" transform="rotate(-18 158 152)"/>
+              <rect x="196" y="162" width="5" height="2" rx="1" transform="rotate(22 196 162)"/>
+              <rect x="238" y="156" width="4" height="2" rx="1" transform="rotate(-12 238 156)"/>
+              <rect x="264" y="164" width="3" height="2" rx="1" transform="rotate(30 264 164)"/>
+            </g>
+            <!-- 顶层奶油花冠 -->
+            <g fill="url(#cream)" stroke="#e3c69f" stroke-width=".6">
+              <circle cx="146" cy="131" r="8"/><circle cx="163" cy="135" r="8"/>
+              <circle cx="181" cy="138" r="8"/><circle cx="200" cy="140" r="8"/>
+              <circle cx="220" cy="140" r="8"/><circle cx="239" cy="138" r="8"/>
+              <circle cx="257" cy="135" r="8"/><circle cx="274" cy="131" r="8"/>
+            </g>
+            <!-- 顶层中央奶油裱花与金色糖珠 -->
+            <g fill="url(#cream)" stroke="#e6cba6" stroke-width=".7">
+              <path d="M210 116 c-16 0 -24 10 -18 18 c-10 4 -9 16 4 17 c6 5 22 5 28 0 c13 -1 14 -13 4 -17 c6 -8 -2 -18 -18 -18 Z"/>
+              <path d="M210 120 c-9 0 -13 7 -8 12 c-5 4 -2 11 8 11 c10 0 13 -7 8 -11 c5 -5 1 -12 -8 -12 Z" fill="#fff9ec"/>
+            </g>
+            <circle cx="210" cy="130" r="4" fill="#f3cf8e"/>
+            <g fill="#f3cf8e">
+              <circle cx="152" cy="127" r="2"/><circle cx="190" cy="133" r="2"/><circle cx="230" cy="133" r="2"/><circle cx="268" cy="127" r="2"/>
+            </g>
+
+            <!-- 蜡烛（螺旋纹 + 烛芯 + 火焰） -->
             <g>
-              <rect x="96" y="74" width="9" height="42" rx="4" fill="#f3cf8e"/>
-              <rect x="125.5" y="70" width="9" height="46" rx="4" fill="#fff0d2"/>
-              <rect x="155" y="74" width="9" height="42" rx="4" fill="#f3cf8e"/>
-              <g stroke="#8a6a48" stroke-width="1.5"><line x1="100.5" y1="74" x2="100.5" y2="66"/><line x1="130" y1="70" x2="130" y2="62"/><line x1="159.5" y1="74" x2="159.5" y2="66"/></g>
-              <g class="flame"><path d="M100.5 38 Q107 51 100.5 63 Q94 51 100.5 38 Z" fill="url(#flameG)"/></g>
-              <g class="flame"><path d="M130 34 Q136.5 47 130 59 Q123.5 47 130 34 Z" fill="url(#flameG)"/></g>
-              <g class="flame"><path d="M159.5 38 Q166 51 159.5 63 Q153 51 159.5 38 Z" fill="url(#flameG)"/></g>
+              <rect x="166" y="72" width="10" height="52" rx="3" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".7"/>
+              <rect x="192" y="64" width="10" height="60" rx="3" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".7"/>
+              <rect x="218" y="64" width="10" height="60" rx="3" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".7"/>
+              <rect x="244" y="72" width="10" height="52" rx="3" fill="url(#candleStripe)" stroke="#d9aa70" stroke-width=".7"/>
+              <g stroke="#5c422b" stroke-width="1.6" stroke-linecap="round">
+                <line x1="171" y1="72" x2="171" y2="65"/><line x1="197" y1="64" x2="197" y2="57"/>
+                <line x1="223" y1="64" x2="223" y2="57"/><line x1="249" y1="72" x2="249" y2="65"/>
+              </g>
+              <g class="flame"><path d="M171 32 Q179 48 171 62 Q163 48 171 32 Z" fill="url(#flameG)"/><ellipse cx="171" cy="53" rx="2" ry="4.5" fill="#fffdf0"/></g>
+              <g class="flame"><path d="M197 24 Q205 40 197 54 Q189 40 197 24 Z" fill="url(#flameG)"/><ellipse cx="197" cy="45" rx="2" ry="4.5" fill="#fffdf0"/></g>
+              <g class="flame"><path d="M223 24 Q231 40 223 54 Q215 40 223 24 Z" fill="url(#flameG)"/><ellipse cx="223" cy="45" rx="2" ry="4.5" fill="#fffdf0"/></g>
+              <g class="flame"><path d="M249 32 Q257 48 249 62 Q241 48 249 32 Z" fill="url(#flameG)"/><ellipse cx="249" cy="53" rx="2" ry="4.5" fill="#fffdf0"/></g>
               <g class="smoke" fill="none" stroke="#fff4dc" stroke-width="1.8" stroke-linecap="round" opacity=".6">
-                <path d="M100.5 60 Q96 52 101 45"/><path d="M130 56 Q126 48 131 41"/><path d="M159.5 60 Q164 52 158 45"/>
+                <path d="M171 60 Q166 51 172 43"/><path d="M197 52 Q192 43 198 35"/>
+                <path d="M223 52 Q228 43 222 35"/><path d="M249 60 Q254 51 248 43"/>
               </g>
             </g>
           </svg>
@@ -279,7 +391,7 @@ button{cursor:pointer}
       </div>
 
       <div class="card board">
-        <h3 class="board-title">✧ 生日留言板 <small>只保存在你当前这台设备上</small></h3>
+        <h3 class="board-title"><span class="mark sm" aria-hidden="true"></span>生日留言板 <small>只保存在你当前这台设备上</small></h3>
         <form class="msg-form" id="msgForm">
           <textarea id="msgInput" maxlength="100" placeholder="写下一句给宛予宸的祝福吧…"></textarea>
           <div class="msg-row">
@@ -295,10 +407,12 @@ button{cursor:pointer}
   <!-- 4. 结尾页 -->
   <section id="ending">
     <div class="end-inner">
-      <span class="end-star" aria-hidden="true">✦</span>
+      <svg class="end-star" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+        <path d="M20 1c1.6 10.8 8.2 17.4 19 19-10.8 1.6-17.4 8.2-19 19-1.6-10.8-8.2-17.4-19-19C11.8 18.4 18.4 11.8 20 1Z"/>
+      </svg>
       <h2 class="end-title" id="endTitle"></h2>
       <p class="end-sub" id="endSub"></p>
-      <button class="btn" id="fireworkBtn" type="button">再放一次烟花 <span aria-hidden="true">✦</span></button>
+      <button class="btn" id="fireworkBtn" type="button">再放一次烟花</button>
       <p class="end-foot" id="endFoot"></p>
     </div>
   </section>
@@ -352,7 +466,7 @@ const DATA = {
   $('letterTo').textContent = DATA.letterTitle;
   $('letterBody').innerHTML = DATA.letterParagraphs.map(p => '<p>' + esc(p) + '</p>').join('');
   $('letterSign').textContent = '—— ' + DATA.signature;
-  $('quoteDeco').innerHTML = DATA.tags.map(t => '<span>✦ ' + esc(t) + '</span>').join('');
+  $('quoteDeco').innerHTML = DATA.tags.map(t => '<span><i class="mark sm" aria-hidden="true"></i>' + esc(t) + '</span>').join('');
   $('endTitle').textContent = DATA.endTitle;
   $('endSub').textContent = DATA.endSub;
   $('endFoot').textContent = DATA.endFoot;
@@ -499,9 +613,9 @@ const DATA = {
   function renderMsgs() {
     const mine = readLocal();
     const html = mine.slice().reverse().map(t =>
-      '<div class="msg mine"><span class="who">✦ 访客的祝福</span>' + esc(t) + '</div>'
+      '<div class="msg mine"><span class="who">访客的祝福</span>' + esc(t) + '</div>'
     ).concat(DATA.presetMessages.map(t =>
-      '<div class="msg preset"><span class="who">✧ 生日祝福</span>' + esc(t) + '</div>'
+      '<div class="msg preset"><span class="who">生日祝福</span>' + esc(t) + '</div>'
     )).join('');
     list.innerHTML = html;
   }
@@ -509,13 +623,13 @@ const DATA = {
   $('msgForm').addEventListener('submit', e => {
     e.preventDefault();
     const val = input.value.trim();
-    if (!val) { showToast('先写一句祝福吧 ✧'); return; }
+    if (!val) { showToast('先写一句祝福吧'); return; }
     const arr = readLocal();
     if (arr.length >= 60) { showToast('留言板已经满啦'); return; }
     arr.push(val.slice(0, 100));
     try { localStorage.setItem(STORE, JSON.stringify(arr)); } catch { }
     input.value = ''; count.textContent = '0 / 100';
-    renderMsgs(); showToast('祝福已经留在这里啦 ✦');
+    renderMsgs(); showToast('祝福已经留在这里啦');
   });
   renderMsgs();
 
